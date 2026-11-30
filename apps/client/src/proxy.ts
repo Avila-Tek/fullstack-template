@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { isAuthRoute, isPublicRoute } from '@/src/shared/utils/routes.utils';
 import { isAuthenticated } from './lib/authMiddleware';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const authenticated = isAuthenticated(request);
 

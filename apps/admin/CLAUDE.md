@@ -2,7 +2,7 @@
 
 ## What we’re building
 
-A **Next.js 15 (App Router)** frontend inside a Turborepo monorepo. Optimize for:
+A **Next.js 16 (App Router)** frontend inside a Turborepo monorepo. Optimize for:
 
 - **Fast UX** (Web Vitals, minimal client JS)
 - **Maintainability** (clear boundaries, feature-first structure)
@@ -10,7 +10,7 @@ A **Next.js 15 (App Router)** frontend inside a Turborepo monorepo. Optimize for
 
 ## Primary stack
 
-- **Next.js 15** (SSR/RSC, App Router)
+- **Next.js 16** (SSR/RSC, App Router)
 - **React**
 - **TypeScript** (strict)
 - **Tailwind CSS**
