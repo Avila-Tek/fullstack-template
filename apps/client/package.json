@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "test": "jest",
-    "typecheck": "tsc --noEmit",
-    "cypress:open": "cypress open"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.9",
@@ -51,7 +50,6 @@
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "cypress": "15.21.2",
     "jest": "30.4.2",
     "jest-environment-jsdom": "30.4.1",
     "jest-fixed-jsdom": "0.0.11",
