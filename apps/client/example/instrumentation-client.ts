@@ -3,18 +3,16 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from '@sentry/nextjs';
+import { minimalDataCollection } from '../src/lib/sentry/dataCollection';
 
 Sentry.init({
   dsn: 'https://348956514402976d0b95732608ff24e2@o437709.ingest.us.sentry.io/4510465354039296',
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 1,
-  // Enable logs to be sent to Sentry
-  enableLogs: true,
 
-  // Enable sending user PII (Personally Identifiable Information)
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#sendDefaultPii
-  sendDefaultPii: true,
+  // Minimal data collection: see src/lib/sentry/dataCollection.ts
+  dataCollection: minimalDataCollection,
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

@@ -3,6 +3,8 @@
 // y provoca ChunkLoadError (timeout) en Windows/dev.
 // Para activarlo: define NEXT_PUBLIC_SENTRY_DSN en .env.local
 
+import { minimalDataCollection } from './lib/sentry/dataCollection';
+
 const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
 export const onRouterTransitionStart = (..._args: unknown[]) => {
@@ -14,8 +16,7 @@ if (sentryDsn) {
     Sentry.init({
       dsn: sentryDsn,
       tracesSampleRate: 1,
-      enableLogs: true,
-      sendDefaultPii: true,
+      dataCollection: minimalDataCollection,
     });
   });
 }

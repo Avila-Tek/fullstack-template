@@ -3,6 +3,7 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from '@sentry/nextjs';
+import { minimalDataCollection } from './src/lib/sentry/dataCollection';
 
 Sentry.init({
   // TODO: Replace with your DSN
@@ -12,6 +13,6 @@ Sentry.init({
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 0.2,
 
-  // Enable logs to be sent to Sentry
-  enableLogs: true,
+  // Minimal data collection: see src/lib/sentry/dataCollection.ts
+  dataCollection: minimalDataCollection,
 });
