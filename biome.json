@@ -130,8 +130,7 @@
     "globals": [
       "React",
       "JSX",
-      "jest",
-      "cy"
+      "jest"
     ]
   },
   "css": {
