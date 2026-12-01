@@ -35,11 +35,14 @@ export function CustomPostHogProvider({
   // biome-ignore lint/correctness/useExhaustiveDependencies: This is need for init posthog
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      posthog.init(props.token, {
-        ...props,
-        person_profiles: 'identified_only',
-        capture_pageview: false, // Disable automatic pageview capture, as we capture manually
-      });
+      // Without a token (local development) PostHog only logs an error on every page.
+      if (props.token) {
+        posthog.init(props.token, {
+          ...props,
+          person_profiles: 'identified_only',
+          capture_pageview: false, // Disable automatic pageview capture, as we capture manually
+        });
+      }
       ctx.setContext({
         useFeatureFlagPayload: function (name: string) {
           return posthog.getFeatureFlagPayload(name);

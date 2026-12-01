@@ -77,11 +77,14 @@ function CustomPostHogProvider({ children, ...props }: PostHogProviderProps) {
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      posthog.init(props.token, {
-        ...props,
-        person_profiles: 'identified_only',
-        capture_pageview: false, // Disable automatic pageview capture, as we capture manually
-      });
+      // Without a token (local development) PostHog only logs an error on every page.
+      if (props.token) {
+        posthog.init(props.token, {
+          ...props,
+          person_profiles: 'identified_only',
+          capture_pageview: false, // Disable automatic pageview capture, as we capture manually
+        });
+      }
       const envPrefix = `${props.env}-`;
       ctx.setContext({
         useFeatureFlagPayload: (name: string) =>
