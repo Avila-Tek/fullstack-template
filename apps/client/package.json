@@ -17,7 +17,7 @@
     "@repo/services": "*",
     "@repo/ui": "*",
     "@repo/utils": "*",
-    "@sentry/nextjs": "10.78.0",
+    "@sentry/nextjs": "11.21.0",
     "@t3-oss/env-nextjs": "0.13.11",
     "@tanstack/match-sorter-utils": "9.2.6",
     "@tanstack/react-query": "5.108.4",
