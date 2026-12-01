@@ -1,0 +1,24 @@
+# Base de datos para desarrollo local. No es para producción.
+#   docker compose -f docker-compose.dev.yml up -d
+# Las credenciales coinciden con el valor de DATABASE de apps/api/env.example.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: poc
+    ports:
+      # Cambia POSTGRES_PORT si ya tienes un PostgreSQL en el 5432.
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - template-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d poc']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  template-db:
