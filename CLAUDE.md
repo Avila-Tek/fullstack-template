@@ -50,7 +50,7 @@ It applies repo-wide to `apps/*` and `packages/*`.
 
 ### Backend
 
-- **TypeScript, Node >=22, Fastify**
+- **TypeScript, Node >=22.22.3, Fastify**
 
 ### Platform / tooling
 
