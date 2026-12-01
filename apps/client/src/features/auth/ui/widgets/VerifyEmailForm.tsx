@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import * as React from 'react';
+import { DEFAULT_AUTHENTICATED_ROUTE } from '@/src/shared/constants/routesConfig';
 import {
   useVerifyEmailFlow,
   verifyEmailFlowStatusEnum,
@@ -74,7 +75,11 @@ export function VerifyEmailForm() {
     }
 
     if (status === verifyEmailFlowStatusEnum.success) {
-      return <VerifySuccessStatus onAction={() => router.push('/dashboard')} />;
+      return (
+        <VerifySuccessStatus
+          onAction={() => router.push(DEFAULT_AUTHENTICATED_ROUTE)}
+        />
+      );
     }
 
     if (status === verifyEmailFlowStatusEnum.error) {

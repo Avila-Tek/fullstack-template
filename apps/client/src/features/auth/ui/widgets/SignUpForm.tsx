@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { DEFAULT_AUTHENTICATED_ROUTE } from '@/src/shared/constants/routesConfig';
 import { useUser } from '@/src/shared/hooks/useUser';
 import { useSignIn } from '../../application/useCases/login.useCase';
 import { useSignUp } from '../../application/useCases/signUp.useCase';
@@ -62,9 +63,7 @@ export function SignUpForm() {
         if (signInResult.success && signInResult.session) {
           // Refetch user data from UserContext (which includes subscription)
           await refetchUser();
-          // Redirect based on subscription status
-          const redirectUrl = '/dashboard';
-          router.push(redirectUrl);
+          router.push(DEFAULT_AUTHENTICATED_ROUTE);
         }
       }
     }
