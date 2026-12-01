@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import type { Type } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
+import { AuthConfig } from '../../modules/auth/infrastructure/config/AuthConfig';
 import { BusModule } from '../../bus.module';
 import { AuthController } from '../../modules/auth/infrastructure/web/AuthController';
 import { AuthModule } from '../../modules/auth/module';
@@ -17,15 +18,30 @@ export interface AuthTestApp {
   userController: UserController;
 }
 
-// Módulos reales (casos de uso, buses y argon2); solo se sustituye la persistencia.
-export async function createAuthTestApp(): Promise<AuthTestApp> {
-  const repository = new InMemoryUserRepository();
-  const module = await Test.createTestingModule({
+// Secreto solo de pruebas: nunca se lee de process.env ni coincide con uno real.
+export const testAuthConfig: AuthConfig = {
+  jwtSecret: 'test-only-secret-not-used-anywhere-else-0001',
+  jwtExpiresInSeconds: 900,
+};
+
+export async function compileAuthTestModule(
+  repository: InMemoryUserRepository,
+  authConfig: AuthConfig = testAuthConfig
+): Promise<TestingModule> {
+  return Test.createTestingModule({
     imports: [BusModule, UsersModule, AuthModule],
   })
     .overrideProvider(UserRepository)
     .useValue(repository)
+    .overrideProvider(AuthConfig)
+    .useValue(authConfig)
     .compile();
+}
+
+// Módulos reales (casos de uso, buses, argon2 y JWT); solo se sustituyen la persistencia y la configuración.
+export async function createAuthTestApp(): Promise<AuthTestApp> {
+  const repository = new InMemoryUserRepository();
+  const module = await compileAuthTestModule(repository);
   await module.init();
 
   return {

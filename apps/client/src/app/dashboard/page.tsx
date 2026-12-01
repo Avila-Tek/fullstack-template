@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type * as React from 'react';
+import { LogoutButton } from '@/src/features/auth/ui/components/LogoutButton';
 
 export const metadata: Metadata = {
   title: 'Dashboard',
@@ -14,6 +15,7 @@ export default function DashboardRoute(): React.JSX.Element {
         <p className="text-sm">
           Página privada de ejemplo. Solo se muestra con una sesión iniciada.
         </p>
+        <LogoutButton />
       </div>
     </main>
   );

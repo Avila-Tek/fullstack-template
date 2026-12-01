@@ -117,6 +117,11 @@ const signOutInput = z.object({});
 
 export type TSignOutInput = z.infer<typeof signOutInput>;
 
+// Sign Out Response
+const signOutResponse = z.object({ success: z.literal(true) });
+
+export type TSignOutResponse = z.infer<typeof signOutResponse>;
+
 // Forgot Password Input
 const forgotPasswordInput = z.object({
   email: z.email(),
@@ -184,6 +189,7 @@ export const authDTO = Object.freeze({
   verifyOtpResponse,
   // Sign Out
   signOutInput,
+  signOutResponse,
   // Current User
   currentUserResponse,
   // Forgot Password

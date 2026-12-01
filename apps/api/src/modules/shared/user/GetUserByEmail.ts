@@ -11,4 +11,6 @@ export interface GetUserByEmailDTO {
   email: string;
   passwordHash: string;
   status: string;
+  firstName: string | null;
+  lastName: string | null;
 }

@@ -23,6 +23,8 @@ export class GetUserByEmailAdapter
       email: result.email,
       passwordHash: result.passwordHash,
       status: result.status as UserStatusEnum,
+      firstName: result.firstName,
+      lastName: result.lastName,
     });
   }
 }

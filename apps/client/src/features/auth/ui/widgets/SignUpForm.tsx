@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { DEFAULT_AUTHENTICATED_ROUTE } from '@/src/shared/constants/routesConfig';
+import {
+  DEFAULT_AUTHENTICATED_ROUTE,
+  LOGIN_ROUTE,
+} from '@/src/shared/constants/routesConfig';
 import { useUser } from '@/src/shared/hooks/useUser';
 import { useSignIn } from '../../application/useCases/login.useCase';
 import { useSignUp } from '../../application/useCases/signUp.useCase';
@@ -33,7 +36,7 @@ export function SignUpForm() {
 
   const signUp = useSignUp();
   const signIn = useSignIn();
-  const { refetchUser } = useUser();
+  const { setSession, refetchUser } = useUser();
 
   const methods = useForm<TSignUpForm>({
     defaultValues: createSignUpDefaultValues(),
@@ -61,6 +64,14 @@ export function SignUpForm() {
         });
 
         if (signInResult.success && signInResult.session) {
+          // Without the session cookie the proxy would bounce /dashboard;
+          // the account already exists, so fall back to a manual sign-in.
+          try {
+            await setSession(signInResult.session);
+          } catch {
+            router.push(LOGIN_ROUTE);
+            return;
+          }
           // Refetch user data from UserContext (which includes subscription)
           await refetchUser();
           router.push(DEFAULT_AUTHENTICATED_ROUTE);

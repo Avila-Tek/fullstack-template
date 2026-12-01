@@ -8,6 +8,7 @@ import {
   setLocalStorageItem,
 } from '@repo/services';
 import { useQueryClient } from '@tanstack/react-query';
+import { removeAccessTokenCookie, setAccessTokenCookie } from '@/src/lib/cookies';
 import { useCurrentUserQuery } from '@/src/shared/currentUser/application/queries/useCurrentUser.query';
 import {
   authStatusEnumObject,
@@ -29,8 +30,8 @@ interface UserContextState {
 }
 
 interface UserContextActions {
-  setSession: (session: UserSession) => void;
-  clearSession: () => void;
+  setSession: (session: UserSession) => Promise<void>;
+  clearSession: () => Promise<void>;
   refreshSession: () => Promise<void>;
   refetchUser: () => Promise<void>;
 }
@@ -82,37 +83,48 @@ export function UserProvider({ children }: UserProviderProps) {
     }
   }, [currentUser, isUserLoading, userError]);
 
-  const setSession = React.useCallback((session: UserSession) => {
-    setLocalStorageItem(
-      localStorageKeysEnumObject.accessToken,
-      session.accessToken
-    );
-    setLocalStorageItem(localStorageKeysEnumObject.user, session.user);
-    // Note: Cookie handling is done separately in server components
-    setAccessToken(session.accessToken);
-    setStatus(authStatusEnumObject.authenticated);
-  }, []);
+  const setSession = React.useCallback(
+    async (session: UserSession): Promise<void> => {
+      // Cookie first: if the proxy cannot see the session, nothing is stored
+      // and the user is not left half signed in.
+      const stored = await setAccessTokenCookie(session.accessToken);
+      if (!stored) {
+        throw new Error('The session cookie could not be stored');
+      }
+      setLocalStorageItem(
+        localStorageKeysEnumObject.accessToken,
+        session.accessToken
+      );
+      setLocalStorageItem(localStorageKeysEnumObject.user, session.user);
+      setAccessToken(session.accessToken);
+      setStatus(authStatusEnumObject.authenticated);
+    },
+    []
+  );
 
-  const clearSession = React.useCallback(() => {
+  const clearSession = React.useCallback(async (): Promise<void> => {
+    // Cookie first: if it cannot be removed the session stays intact and
+    // the user can retry, instead of the proxy still seeing a session.
+    await removeAccessTokenCookie();
     clearLocalStorage([
       localStorageKeysEnumObject.accessToken,
       localStorageKeysEnumObject.user,
       localStorageKeysEnumObject.refreshToken,
     ]);
-    // Note: Cookie clearing is done separately in server components
+    queryClient.setQueryData(currentUserQueryKey, null);
     setAccessToken(null);
     setStatus(authStatusEnumObject.unauthenticated);
-  }, []);
+  }, [queryClient]);
 
   const refreshSession = React.useCallback(async () => {
     try {
       setStatus(authStatusEnumObject.loading);
       const session = await CurrentUserService.getSession();
-      setSession(session);
+      await setSession(session);
       // Also refresh current user data with subscription
       await refetchUser();
     } catch {
-      clearSession();
+      await clearSession();
     }
   }, [setSession, clearSession, refetchUser]);
 

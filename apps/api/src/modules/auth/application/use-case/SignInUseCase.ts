@@ -1,5 +1,6 @@
 import { UnauthorizedException } from '@nestjs/common';
 import { CommandBus, CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import { toSessionUser } from '../mappers/sessionUser';
 import { LoginCommand, SignInUseCasePort } from '../ports/in/SignInUseCasePort';
 import { GetUserByEmailPort } from '../ports/out/GetUserByEmail';
 import { PasswordHasher } from '../ports/out/PasswordHasher';
@@ -46,16 +47,7 @@ export class SignInUseCase implements ICommandHandler<SignInUseCasePort> {
     ]);
 
     return {
-      user: {
-        id: user.id,
-        email: user.email,
-        firstName: null,
-        lastName: null,
-        timezone: undefined,
-        status: user.status.getValue(),
-        createdAt: undefined,
-        updatedAt: undefined,
-      },
+      user: toSessionUser(user),
       accessToken,
       refreshToken,
     };

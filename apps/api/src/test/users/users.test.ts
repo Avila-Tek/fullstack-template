@@ -18,6 +18,8 @@ function mockUser(overrides: AuthUserOverrides = {}): AuthUser {
     email: 'a@b.com',
     passwordHash: 'hashed',
     status: UserStatusEnum.ACTIVE,
+    firstName: 'Ada',
+    lastName: 'Lovelace',
     ...overrides,
   });
 }
@@ -91,12 +93,12 @@ describe('SignInUseCase', () => {
       user: {
         id: user.id,
         email: user.email,
-        firstName: null,
-        lastName: null,
+        firstName: 'Ada',
+        lastName: 'Lovelace',
         timezone: undefined,
         status: UserStatusEnum.ACTIVE,
-        createdAt: undefined,
-        updatedAt: undefined,
+        createdAt: null,
+        updatedAt: null,
       },
       accessToken: 'token123',
       refreshToken: 'refresh123',

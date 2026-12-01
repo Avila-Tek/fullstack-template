@@ -24,6 +24,8 @@ import { AuthHeader } from '../components/AuthHeader';
 import { GoogleLoginButton } from '../components/GoogleLoginButton';
 import { LoginFormContent } from '../components/LoginFormContent';
 
+const SESSION_ERROR = 'No se pudo iniciar la sesión. Inténtalo de nuevo.';
+
 export function LoginForm() {
   const [tagline] = React.useState(() =>
     getRandomTagline(authPageTypeEnumObject.login)
@@ -33,6 +35,7 @@ export function LoginForm() {
   const searchParams = useSearchParams();
   const signIn = useSignIn();
   const { setSession, refetchUser } = useUser();
+  const [sessionError, setSessionError] = React.useState<Error | null>(null);
 
   const methods = useForm<TLoginForm>({
     defaultValues: createLoginDefaultValues(),
@@ -43,10 +46,16 @@ export function LoginForm() {
     if (signIn.isPending) {
       return;
     }
+    setSessionError(null);
     const result = await signIn.mutateAsync(data);
     if (result.success && result.session) {
-      // Store session (accessToken) in localStorage and cookies
-      setSession(result.session);
+      // The cookie must exist before navigating: the proxy decides on it.
+      try {
+        await setSession(result.session);
+      } catch {
+        setSessionError(new Error(SESSION_ERROR));
+        return;
+      }
       // Refetch user data from UserContext (which includes subscription)
       await refetchUser();
       router.push(
@@ -80,7 +89,7 @@ export function LoginForm() {
           <form onSubmit={methods.handleSubmit(onSubmit)} className="space-y-4">
             <LoginFormContent
               disabled={signIn.isPending}
-              error={signIn.error}
+              error={signIn.error ?? sessionError}
             />
           </form>
         </FormProvider>

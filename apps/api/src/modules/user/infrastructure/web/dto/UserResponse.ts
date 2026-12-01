@@ -11,7 +11,7 @@ export function userFromDomain(user: User): TUser {
     lastName: user.lastName,
     timezone: user.timezone,
     status,
-    createdAt: undefined,
-    updatedAt: undefined,
+    createdAt: null,
+    updatedAt: null,
   };
 }
