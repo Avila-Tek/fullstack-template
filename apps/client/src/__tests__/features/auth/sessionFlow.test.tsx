@@ -6,6 +6,7 @@ import { NextRequest } from 'next/server';
 import { UserProvider } from '@/src/context/userContext';
 import { LogoutButton } from '@/src/features/auth/ui/components/LogoutButton';
 import { LoginForm } from '@/src/features/auth/ui/widgets/LoginForm';
+import { SignUpForm } from '@/src/features/auth/ui/widgets/SignUpForm';
 import { proxy } from '@/src/proxy';
 import { useUser } from '@/src/shared/hooks/useUser';
 import { CookieJar } from '../../mocks/cookieJar';
@@ -58,6 +59,12 @@ function mockApi(accessToken: string, signOutStatus = 200): ApiCalls {
   };
 
   server.use(
+    http.post('*/api/v1/auth/sign-up', () =>
+      HttpResponse.json(
+        { success: true, data: { user, requiresEmailConfirmation: false } },
+        { status: 201 }
+      )
+    ),
     http.post('*/api/v1/auth/sign-in', () =>
       HttpResponse.json({
         success: true,
@@ -211,6 +218,39 @@ describe('session flow: sign in, proxy and sign out', () => {
     await waitFor(() => {
       expect(seenByProxyOnPush).toEqual([null]);
     });
+  });
+
+  it('should make the session visible to the proxy after signing up', async () => {
+    const accessToken = mockJwt({ sub: user.id, exp: secondsFromNow(900) });
+    mockApi(accessToken);
+    render(
+      <UserProvider>
+        <SignUpForm />
+      </UserProvider>
+    );
+    const actor = userEvent.setup();
+
+    await actor.type(
+      screen.getByLabelText('Correo electrónico'),
+      'user@example.com'
+    );
+    await actor.type(
+      screen.getByPlaceholderText('Crea una contraseña'),
+      'Str0ng!Passw0rd'
+    );
+    await actor.type(
+      screen.getByPlaceholderText('Confirma tu contraseña'),
+      'Str0ng!Passw0rd'
+    );
+    await actor.click(screen.getByRole('button', { name: 'Comenzar' }));
+
+    await waitFor(() => {
+      expect(push).toHaveBeenCalledWith('/dashboard');
+    });
+    expect(visit('/dashboard')).toBeNull();
+    expect(localStorage.getItem(localStorageKeysEnumObject.accessToken)).toBe(
+      accessToken
+    );
   });
 
   it('should keep the session after reloading the page', async () => {
