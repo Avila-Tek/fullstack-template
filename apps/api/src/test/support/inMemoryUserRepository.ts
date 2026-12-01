@@ -3,9 +3,10 @@ import { UserRepository } from '../../modules/user/application/ports/out/UserRep
 import type { NewUser } from '../../modules/user/domain/NewUser';
 import { User } from '../../modules/user/domain/User';
 import { UserId } from '../../modules/user/domain/value-objects/UserId';
+import { UserStatus } from '../../modules/user/domain/value-objects/UserStatus';
 
 export class InMemoryUserRepository extends UserRepository {
-  private readonly users: User[] = [];
+  private users: User[] = [];
 
   async create(user: NewUser): Promise<User> {
     const created = User.restore({
@@ -37,6 +38,21 @@ export class InMemoryUserRepository extends UserRepository {
 
   async findByEmailWithCredentials(email: string): Promise<User | null> {
     return this.users.find((item) => item.email.value === email) ?? null;
+  }
+
+  deactivate(email: string): void {
+    this.users = this.users.map((item) =>
+      item.email.value === email
+        ? User.restore({
+            id: item.id,
+            email: item.email,
+            passwordHash: item.passwordHash,
+            firstName: item.firstName,
+            lastName: item.lastName,
+            status: UserStatus.inactive(),
+          })
+        : item
+    );
   }
 
   storedPasswordHash(email: string): string | null {

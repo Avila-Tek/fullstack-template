@@ -9,7 +9,7 @@ export interface GetUserByEmailCommand {
 export class GetUserByEmailPort extends Command<AuthUser | null> {
   constructor(
     public readonly email: string,
-    public readonly password: string
+    public readonly password: string = ''
   ) {
     super();
   }

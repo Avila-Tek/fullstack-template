@@ -20,6 +20,8 @@ export class GetUserByEmailService
       email: user.email.value,
       passwordHash: user.passwordHash,
       status: user.status.getValue(),
+      firstName: user.firstName,
+      lastName: user.lastName,
     };
   }
 }
