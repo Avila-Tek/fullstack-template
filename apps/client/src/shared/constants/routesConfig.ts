@@ -1,3 +1,7 @@
+export const LOGIN_ROUTE = '/login';
+export const DEFAULT_AUTHENTICATED_ROUTE = '/dashboard';
+export const CALLBACK_URL_PARAM = 'callbackUrl';
+
 export const PUBLIC_ROUTES = [
   '/login',
   '/signup',
@@ -5,6 +9,7 @@ export const PUBLIC_ROUTES = [
   '/reset-password',
   '/verify-email',
   '/callback',
+  '/examples',
 ] as const;
 
 export const AUTH_ROUTES = [

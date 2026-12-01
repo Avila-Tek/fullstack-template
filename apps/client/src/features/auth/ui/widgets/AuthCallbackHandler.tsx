@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
+import { DEFAULT_AUTHENTICATED_ROUTE } from '@/src/shared/constants/routesConfig';
 import {
   oauthCallbackStatusEnum,
   useOAuthCallback,
@@ -20,7 +21,7 @@ export function AuthCallbackHandler() {
 
       if (result.success) {
         setTimeout(() => {
-          router.push('/dashboard');
+          router.push(DEFAULT_AUTHENTICATED_ROUTE);
         }, 1500);
       }
     }

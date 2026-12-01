@@ -2,10 +2,12 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import * as React from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { CALLBACK_URL_PARAM } from '@/src/shared/constants/routesConfig';
 import { useUser } from '@/src/shared/hooks/useUser';
+import { resolvePostAuthRedirect } from '@/src/shared/utils/routes.utils';
 import { useSignIn } from '../../application/useCases/login.useCase';
 import {
   authPageTypeEnumObject,
@@ -27,6 +29,8 @@ export function LoginForm() {
     getRandomTagline(authPageTypeEnumObject.login)
   );
 
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const signIn = useSignIn();
   const { setSession, refetchUser } = useUser();
 
@@ -45,7 +49,9 @@ export function LoginForm() {
       setSession(result.session);
       // Refetch user data from UserContext (which includes subscription)
       await refetchUser();
-      // Redirect based on subscription status
+      router.push(
+        resolvePostAuthRedirect(searchParams.get(CALLBACK_URL_PARAM))
+      );
     }
   }
 
