@@ -40,7 +40,7 @@ It applies repo-wide to `apps/*` and `packages/*`.
 
 ### Frontends
 
-- **Next.js (v15)** (App Router; SSR/RSC when applicable)
+- **Next.js (v16)** (App Router; SSR/RSC when applicable)
 - **React**
 - **TypeScript** (strict)
 - **Tailwind CSS**
