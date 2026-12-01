@@ -23,7 +23,15 @@ const emailValidation = z
 
 const passwordValidation = z
   .string()
-  .min(8, 'La contraseña debe tener al menos 8 caracteres');
+  .min(8, 'La contraseña debe tener al menos 8 caracteres')
+  // Mismas reglas que PasswordPolicy de la API: si no, el registro falla con 400
+  .regex(/[A-Z]/, 'La contraseña debe tener al menos una mayúscula')
+  .regex(/[a-z]/, 'La contraseña debe tener al menos una minúscula')
+  .regex(/\d/, 'La contraseña debe tener al menos un número')
+  .regex(
+    /[@$!%*?&]/,
+    'La contraseña debe tener al menos un carácter especial (@$!%*?&)'
+  );
 
 const optionalNameValidation = z
   .string()
