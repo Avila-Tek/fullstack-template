@@ -13,7 +13,8 @@
     "test": "vitest",
     "test:watch": "vitest --watch",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "vitest run test"
+    "test:e2e": "vitest run test",
+    "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
