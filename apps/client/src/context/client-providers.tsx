@@ -27,8 +27,8 @@ interface ClientProvidersProps {
 export function ClientProviders({ children }: ClientProvidersProps) {
   const config: TFeatureFlagConfig = {
     provider: featureFlagProviders.post_hog,
-    token: process.env.NEXT_PUBLIC_POSTHOG_KEY!,
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST!,
+    token: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
     env: process.env.NEXT_PUBLIC_FEATURE_FLAG_ENV || 'prod',
   };
   return (
