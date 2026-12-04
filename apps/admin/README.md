@@ -72,11 +72,12 @@ Deja el workspace con la sesión y los proveedores, sin pantallas del producto d
    }
    ```
 
-3. Comprueba:
+3. Opcional: borra la constante `currentUserRoutes` de `src/shared/currentUser/domain/currentUser.constants.ts`. Nadie la usa y nombra `/login` y `/admin/dashboard`.
+4. Comprueba:
 
    ```bash
    npx turbo build --force
    npx turbo typecheck lint test --force
    ```
 
-Estos pasos están probados sobre esta plantilla: la compilación y los tests pasan y no queda ningún import ni enlace hacia el panel. `src/features/auth` (inicio y cierre de sesión) se queda sin pantalla que lo use hasta que añadas la tuya.
+Los pasos 1 y 2 están probados sobre esta plantilla: la compilación y los tests pasan y no queda ningún import ni enlace hacia el panel. El paso 3 no se ha probado. `src/features/auth` (inicio y cierre de sesión) se queda sin pantalla que lo use hasta que añadas la tuya.
