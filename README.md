@@ -60,15 +60,18 @@ Aplica las migraciones de `apps/api/drizzle`. Se puede ejecutar más de una vez.
 
 ### 5. Arrancar las apps
 
-En dos terminales:
+Desde la raíz:
 
 ```bash
-npm run dev --workspace @repo/api
-npm run dev --workspace @repo/client
+npm run dev -- --filter=@repo/api --filter=@repo/client
 ```
 
 - Client: http://localhost:3002
 - Swagger de la API: http://localhost:8080/api/docs
+
+Arranca siempre así, con Turbo. Las apps importan `@repo/schemas`, `@repo/services` y `@repo/utils` desde su `dist/`, que no existe tras `npm ci`: la tarea `dev` compila primero esos paquetes y luego inicia las apps. `npm run dev --workspace @repo/api` se salta ese paso y falla en un clon limpio. Añade `--filter=@repo/admin` para levantar también el admin (puerto 3001).
+
+Los paquetes compartidos se compilan una vez al arrancar. Si cambias uno, reinicia el comando.
 
 ## Probar el inicio de sesión
 
@@ -77,6 +80,36 @@ npm run dev --workspace @repo/client
 3. Recarga la página: la sesión se mantiene.
 4. Pulsa "Cerrar sesión": vuelves a `/login`.
 5. Abre `/dashboard` sin sesión: te redirige a `/login` y, al iniciar sesión, te devuelve a `/dashboard`.
+
+## Build de producción
+
+```bash
+npm run build
+npm run start:prod --workspace @repo/api
+```
+
+`npm run build` compila los paquetes compartidos y después las tres apps. La API queda en `apps/api/dist`, con `dist/main.js` como entrada y sin los tests. Los frontends generan `.next/standalone`, que es lo que empaquetan sus imágenes.
+
+## Docker
+
+Cada app tiene su `Dockerfile` sobre `node:24.23.0-alpine3.24`. `docker-compose.yml` levanta las tres junto con el PostgreSQL de `docker-compose.dev.yml`. Necesita los archivos de variables del paso 3.
+
+```bash
+docker compose build --no-cache
+docker compose run --rm api node scripts/migrate.mjs
+docker compose up -d
+```
+
+| Servicio | URL |
+| --- | --- |
+| `api` | http://localhost:8080/api/docs |
+| `client` | http://localhost:3002 |
+| `admin` | http://localhost:3001 |
+| `db` | `localhost:5432` (o `POSTGRES_PORT`) |
+
+- Dentro de Compose la API usa `DATABASE=postgresql://postgres:postgres@db:5432/poc`, definido en `docker-compose.yml`. Ese valor sustituye al de `apps/api/.env`, que apunta a `localhost`.
+- `NEXT_PUBLIC_API_URL` se fija al construir las imágenes de los frontends (`build.args` en `docker-compose.yml`), porque Next la incrusta en el código del navegador. Cambiarla en `.env.local` no afecta a una imagen ya construida.
+- El resto de variables `NEXT_PUBLIC_*` no se pasan al build de las imágenes.
 
 ## Límites conocidos
 
