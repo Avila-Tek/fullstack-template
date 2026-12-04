@@ -1,12 +1,28 @@
+# Las tres apps con su PostgreSQL, para comprobar las imágenes de producción en local.
+#   docker compose build --no-cache
+#   docker compose run --rm api node scripts/migrate.mjs
+#   docker compose up -d
 services:
+  db:
+    extends:
+      file: docker-compose.dev.yml
+      service: db
+
   api:
     build:
       context: .
       dockerfile: ./apps/api/Dockerfile
     env_file: ./apps/api/.env
+    environment:
+      PORT: 8080
+      # Dentro de la red de Compose la base se llama db, no localhost.
+      DATABASE: postgresql://postgres:postgres@db:5432/poc
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
     ports:
-      - 3000
+      - '8080:8080'
     mem_limit: 2g
     memswap_limit: -1
     mem_swappiness: 20
@@ -15,19 +31,27 @@ services:
     build:
       context: .
       dockerfile: ./apps/client/Dockerfile
+      args:
+        # La usa el navegador, por eso apunta al puerto publicado de la API.
+        NEXT_PUBLIC_API_URL: http://localhost:8080
     env_file: ./apps/client/.env.local
     depends_on:
       - 'api'
     restart: unless-stopped
     ports:
-      - 3000
+      - '3002:3000'
   admin:
     build:
       context: .
       dockerfile: ./apps/admin/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080
     env_file: ./apps/admin/.env.local
     depends_on:
       - 'api'
     restart: unless-stopped
     ports:
-      - 3000
+      - '3001:3000'
+
+volumes:
+  template-db:
