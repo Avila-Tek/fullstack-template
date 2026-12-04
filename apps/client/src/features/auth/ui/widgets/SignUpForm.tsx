@@ -14,7 +14,6 @@ import { useSignIn } from '../../application/useCases/login.useCase';
 import { useSignUp } from '../../application/useCases/signUp.useCase';
 import {
   authPageTypeEnumObject,
-  authSearchParamEnumObject,
   getRandomTagline,
 } from '../../domain/auth.constants';
 import {
@@ -23,9 +22,7 @@ import {
   type TSignUpForm,
 } from '../../infrastructure/auth.form';
 import { AuthCard } from '../components/AuthCard';
-import { AuthDivider } from '../components/AuthDivider';
 import { AuthHeader } from '../components/AuthHeader';
-import { GoogleLoginButton } from '../components/GoogleLoginButton';
 import { SignUpFormContent } from '../components/SignUpFormContent';
 
 export function SignUpForm() {
@@ -50,33 +47,34 @@ export function SignUpForm() {
 
     const result = await signUp.mutateAsync(data);
 
-    if (result.success) {
-      if (result.result?.requiresEmailConfirmation) {
-        const emailParam = encodeURIComponent(data.email);
-        router.push(
-          `/verify-email?${authSearchParamEnumObject.email}=${emailParam}`
-        );
-      } else if (result.result?.user) {
-        // Auto sign-in after successful signup
-        const signInResult = await signIn.mutateAsync({
-          email: data.email,
-          password: data.password,
-        });
+    if (!result.success) {
+      return;
+    }
 
-        if (signInResult.success && signInResult.session) {
-          // Without the session cookie the proxy would bounce /dashboard;
-          // the account already exists, so fall back to a manual sign-in.
-          try {
-            await setSession(signInResult.session);
-          } catch {
-            router.push(LOGIN_ROUTE);
-            return;
-          }
-          // Refetch user data from UserContext (which includes subscription)
-          await refetchUser();
-          router.push(DEFAULT_AUTHENTICATED_ROUTE);
-        }
+    // The template API never asks for email confirmation (that flow lives in
+    // example/authFlows). An account that cannot sign in yet goes to /login.
+    if (result.result?.requiresEmailConfirmation || !result.result?.user) {
+      router.push(LOGIN_ROUTE);
+      return;
+    }
+
+    const signInResult = await signIn.mutateAsync({
+      email: data.email,
+      password: data.password,
+    });
+
+    if (signInResult.success && signInResult.session) {
+      // Without the session cookie the proxy would bounce /dashboard;
+      // the account already exists, so fall back to a manual sign-in.
+      try {
+        await setSession(signInResult.session);
+      } catch {
+        router.push(LOGIN_ROUTE);
+        return;
       }
+      // Refetch user data from UserContext (which includes subscription)
+      await refetchUser();
+      router.push(DEFAULT_AUTHENTICATED_ROUTE);
     }
   }
 
@@ -98,18 +96,11 @@ export function SignUpForm() {
 
   return (
     <AuthCard header={header} footer={footer}>
-      <div className="space-y-4">
-        <GoogleLoginButton />
-        <AuthDivider text="o" />
-        <FormProvider {...methods}>
-          <form onSubmit={methods.handleSubmit(onSubmit)} className="space-y-4">
-            <SignUpFormContent
-              disabled={signUp.isPending}
-              error={signUp.error}
-            />
-          </form>
-        </FormProvider>
-      </div>
+      <FormProvider {...methods}>
+        <form onSubmit={methods.handleSubmit(onSubmit)} className="space-y-4">
+          <SignUpFormContent disabled={signUp.isPending} error={signUp.error} />
+        </form>
+      </FormProvider>
     </AuthCard>
   );
 }

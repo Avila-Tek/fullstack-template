@@ -1,17 +1,7 @@
-import type {
-  TEmailCallbackQuery,
-  TForgotPasswordInput,
-  TResetPasswordInput,
-  TSendOtpInput,
-  TSignInInput,
-  TSignUpInput,
-  TUser,
-  TVerifyOtpInput,
-} from '@repo/schemas';
+import type { TSignInInput, TSignUpInput, TUser } from '@repo/schemas';
 
 /**
  * Auth API response types (DTOs)
- * Aligned with backend Better Auth + Supabase schema
  */
 export type AuthUserDto = TUser;
 
@@ -34,19 +24,11 @@ export interface AuthErrorResponse {
 export type AuthResponse<T> = { success: true; data: T } | AuthErrorResponse;
 
 /**
- * Contract for Auth API operations.
- * Implemented with better-auth + supabase.
+ * Contract for the auth operations the template API implements.
+ * The flows it does not implement live in example/authFlows.
  */
 export interface AuthApi {
   signIn(input: TSignInInput): Promise<AuthResponse<AuthSessionDto>>;
   signUp(input: TSignUpInput): Promise<AuthResponse<SignUpResultDto>>;
   signOut(): Promise<AuthResponse<void>>;
-  verifyEmailCallback(
-    input: TEmailCallbackQuery
-  ): Promise<AuthResponse<AuthSessionDto>>;
-  sendOtp(input: TSendOtpInput): Promise<AuthResponse<void>>;
-  verifyOtp(input: TVerifyOtpInput): Promise<AuthResponse<AuthSessionDto>>;
-  forgotPassword(input: TForgotPasswordInput): Promise<AuthResponse<void>>;
-  resetPassword(input: TResetPasswordInput): Promise<AuthResponse<void>>;
-  getGoogleAuthUrl(callbackUrl?: string): string;
 }

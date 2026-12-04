@@ -1,7 +1,6 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { isAdmin } from '@repo/auth';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
@@ -12,6 +11,7 @@ import {
   type TLoginForm,
 } from '@/src/features/auth/infrastructure/auth.form';
 import { useUser } from '@/src/shared/hooks/useUser';
+import { canAccessAdminPanel } from '../../domain/adminAccess';
 
 export function AdminLoginPage() {
   const router = useRouter();
@@ -32,7 +32,7 @@ export function AdminLoginPage() {
   // Verificar rol después de que el usuario se actualice
   React.useEffect(() => {
     if (isValidatingRole && user) {
-      if (isAdmin(user)) {
+      if (canAccessAdminPanel(user)) {
         router.push('/admin/dashboard');
       } else {
         clearSession();
