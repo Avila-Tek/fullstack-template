@@ -55,7 +55,9 @@ jobs:
 
       # Dev-only high findings are tracked in issue #87, so this step reports without failing.
       - name: Audit all dependencies (report only)
-        run: npm audit || echo "::warning::npm audit reported findings in the full tree (see issue #87)"
+        # Block scalar: in a plain one, " #87" would start a YAML comment and cut the command.
+        run: |
+          npm audit || echo "::warning::npm audit reported findings in the full tree (see issue #87)"
 
   docker:
     name: Docker image (${{ matrix.app }})
