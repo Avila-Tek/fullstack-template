@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { AuthCallbackPage } from '@/src/features/auth/ui/pages/AuthCallbackPage';
 
 export const metadata: Metadata = {
-  title: 'Authenticating',
-  description: 'Completing authentication with your provider.',
+  title: 'Autenticando',
+  description: 'Completando la autenticación con tu proveedor.',
 };
 
 export default function AuthCallbackRoute() {

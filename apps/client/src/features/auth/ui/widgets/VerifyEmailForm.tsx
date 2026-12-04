@@ -1,5 +1,6 @@
 'use client';
 
+import { projectIdentity } from '@repo/utils';
 import { useRouter, useSearchParams } from 'next/navigation';
 import * as React from 'react';
 import { DEFAULT_AUTHENTICATED_ROUTE } from '@/src/shared/constants/routesConfig';
@@ -63,7 +64,7 @@ export function VerifyEmailForm() {
       }
       subtitle={
         status === verifyEmailFlowStatusEnum.success
-          ? 'Bienvenido a HabitFlow'
+          ? `Bienvenido a ${projectIdentity.name}`
           : tagline
       }
     />

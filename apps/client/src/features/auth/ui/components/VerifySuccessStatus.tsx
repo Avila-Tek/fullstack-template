@@ -8,8 +8,8 @@ interface VerifySuccessStatusProps {
 }
 
 export function VerifySuccessStatus({
-  message = 'Tu correo ha sido verificado. ¡Estás listo para empezar a construir grandes hábitos!',
-  actionLabel = '¡Vamos!',
+  message = 'Tu correo ha sido verificado. Ya puedes usar tu cuenta.',
+  actionLabel = 'Continuar',
   onAction,
 }: VerifySuccessStatusProps) {
   return (

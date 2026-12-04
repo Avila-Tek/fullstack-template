@@ -1,6 +1,7 @@
 'use client';
 
 import { type User, useIsAdmin } from '@repo/auth';
+import { projectIdentity } from '@repo/utils';
 import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
@@ -46,7 +47,7 @@ export function AdminLayout({
       <aside className="w-64 bg-gray-900 text-white flex-shrink-0">
         <div className="p-6">
           <h1 className="text-xl font-bold">Admin Panel</h1>
-          <p className="text-sm text-gray-400 mt-1">HabitFlow</p>
+          <p className="text-sm text-gray-400 mt-1">{projectIdentity.name}</p>
         </div>
 
         <nav className="mt-6 px-4 space-y-2">
