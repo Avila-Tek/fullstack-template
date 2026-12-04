@@ -1,5 +1,6 @@
 'use client';
 
+import { projectIdentity } from '@repo/utils';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { DEFAULT_AUTHENTICATED_ROUTE } from '@/src/shared/constants/routesConfig';
@@ -40,7 +41,7 @@ export function AuthCallbackHandler() {
       }
       subtitle={
         status === oauthCallbackStatusEnum.success
-          ? 'Bienvenido a HabitFlow'
+          ? `Bienvenido a ${projectIdentity.name}`
           : status === oauthCallbackStatusEnum.error
             ? 'Algo salió mal'
             : 'Por favor espera'

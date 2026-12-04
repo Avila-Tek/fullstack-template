@@ -11,18 +11,8 @@ export const authSearchParamEnumObject =
   getEnumObjectFromArray(authSearchParam);
 
 export const authTaglines: Record<TAuthPageTypeEnum, Array<string>> = {
-  login: [
-    '¿Listo para alcanzar tus metas hoy?',
-    '¡Tu racha te espera!',
-    'Cada día es un nuevo comienzo.',
-    '¡Bienvenido de vuelta, campeón!',
-  ],
-  signUp: [
-    '¡Comienza tu camino hacia mejores hábitos!',
-    'Únete a miles construyendo mejores vidas.',
-    'Tu yo del futuro te lo agradecerá.',
-    'Pequeños pasos, grandes cambios.',
-  ],
+  login: ['Bienvenido de vuelta.', 'Inicia sesión para continuar.'],
+  signUp: ['Crea tu cuenta para empezar.', 'Solo te tomará un minuto.'],
   forgotPassword: [
     '¡No te preocupes, te ayudamos!',
     'Le pasa a los mejores.',
@@ -31,7 +21,7 @@ export const authTaglines: Record<TAuthPageTypeEnum, Array<string>> = {
   verifyEmail: [
     '¡Ya casi!',
     'Un paso más hacia la grandeza.',
-    '¡Verifica y empieza a lograr!',
+    'Verifica tu correo para continuar.',
   ],
 } as const;
 

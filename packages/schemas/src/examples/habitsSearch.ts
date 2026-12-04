@@ -1,3 +1,6 @@
+// Ejemplo de búsqueda en Algolia del producto de muestra (hábitos). No forma
+// parte de la entrada pública de @repo/schemas: se importa desde
+// `@repo/schemas/examples/habitsSearch`. Para retirarlo, ver el README raíz.
 import { z } from 'zod';
 
 export const algoliaTimestampSchema = z.number().optional();

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { VerifyEmailPage } from '@/src/features/auth/ui/pages/VerifyEmailPage';
 
 export const metadata: Metadata = {
-  title: 'Verify Email | HabitFlow',
-  description: 'Verify your email address to activate your HabitFlow account.',
+  title: 'Verificar correo',
+  description: 'Verifica tu correo para activar tu cuenta.',
 };
 
 export default function VerifyEmailRoute() {

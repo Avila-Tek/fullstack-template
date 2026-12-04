@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { ResetPasswordPage } from '@/src/features/auth/ui/pages/ResetPasswordPage';
 
 export const metadata: Metadata = {
-  title: 'Reset Password | HabitFlow',
-  description: 'Create a new password for your HabitFlow account.',
+  title: 'Restablecer contraseña',
+  description: 'Crea una nueva contraseña para tu cuenta.',
 };
 
 export default function ResetPasswordRoute() {
