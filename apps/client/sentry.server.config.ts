@@ -4,15 +4,20 @@
 
 import * as Sentry from '@sentry/nextjs';
 import { minimalDataCollection } from './src/lib/sentry/dataCollection';
+import { getAppSentryDsn } from './src/lib/sentry/sentryDsn';
 
-Sentry.init({
-  // TODO: Replace with your DSN
-  dsn: 'insertYourDNS',
-  environment: process.env.NODE_ENV, // "development", "staging", "production"
+const dsn = getAppSentryDsn();
 
-  // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
-  tracesSampleRate: 0.2,
+// Sentry stays off until NEXT_PUBLIC_SENTRY_DSN holds a valid DSN.
+if (dsn) {
+  Sentry.init({
+    dsn,
+    environment: process.env.NODE_ENV, // "development", "staging", "production"
 
-  // Minimal data collection: see src/lib/sentry/dataCollection.ts
-  dataCollection: minimalDataCollection,
-});
+    // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
+    tracesSampleRate: 0.2,
+
+    // Minimal data collection: see src/lib/sentry/dataCollection.ts
+    dataCollection: minimalDataCollection,
+  });
+}
