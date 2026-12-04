@@ -14,7 +14,6 @@ import {
   type TAuthStatusEnum,
 } from '@/src/shared/currentUser/domain/currentUser.constants';
 import type { UserSession } from '@/src/shared/currentUser/domain/currentUser.model';
-import { CurrentUserService } from '@/src/shared/currentUser/infrastructure';
 import {
   clearLocalStorage,
   getLocalStorageItem,
@@ -33,7 +32,6 @@ interface UserContextState {
 interface UserContextActions {
   setSession: (session: UserSession) => void;
   clearSession: () => void;
-  refreshSession: () => Promise<void>;
   refetchUser: () => Promise<void>;
 }
 
@@ -103,17 +101,6 @@ export function UserProvider({ children }: UserProviderProps) {
     setStatus(authStatusEnumObject.unauthenticated);
   }, []);
 
-  const refreshSession = React.useCallback(async () => {
-    try {
-      setStatus(authStatusEnumObject.loading);
-      const session = await CurrentUserService.getSession();
-      setSession(session);
-      await refetchUser();
-    } catch {
-      clearSession();
-    }
-  }, [setSession, clearSession, refetchUser]);
-
   const refetchUserWrapper = React.useCallback(async () => {
     await refetchUser();
   }, [refetchUser]);
@@ -132,7 +119,6 @@ export function UserProvider({ children }: UserProviderProps) {
       isAdmin: isUserAdmin,
       setSession,
       clearSession,
-      refreshSession,
       refetchUser: refetchUserWrapper,
     }),
     [
@@ -143,7 +129,6 @@ export function UserProvider({ children }: UserProviderProps) {
       isUserAdmin,
       setSession,
       clearSession,
-      refreshSession,
       refetchUserWrapper,
     ]
   );

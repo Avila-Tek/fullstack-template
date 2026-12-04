@@ -8,7 +8,6 @@ import {
   FormMessage,
 } from '@repo/ui/components/form';
 import { Input } from '@repo/ui/components/input';
-import Link from 'next/link';
 import { useFormContext } from 'react-hook-form';
 import type { TLoginForm } from '../../infrastructure/auth.form';
 import { FormError } from './FormError';
@@ -53,17 +52,9 @@ export function LoginFormContent({ disabled, error }: LoginFormContentProps) {
         name="password"
         render={({ field }) => (
           <FormItem className="space-y-2">
-            <div className="flex items-center justify-between">
-              <FormLabel className="txt-secondary-700 text-sm font-medium">
-                Contraseña
-              </FormLabel>
-              <Link
-                href="/forgot-password"
-                className="text-xs txt-quaternary-500 hover:txt-brand-primary-600 transition-colors"
-              >
-                ¿Olvidaste?
-              </Link>
-            </div>
+            <FormLabel className="txt-secondary-700 text-sm font-medium">
+              Contraseña
+            </FormLabel>
             <FormControl>
               <PasswordInput
                 placeholder="Ingresa tu contraseña"

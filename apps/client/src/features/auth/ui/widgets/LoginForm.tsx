@@ -19,9 +19,7 @@ import {
   type TLoginForm,
 } from '../../infrastructure/auth.form';
 import { AuthCard } from '../components/AuthCard';
-import { AuthDivider } from '../components/AuthDivider';
 import { AuthHeader } from '../components/AuthHeader';
-import { GoogleLoginButton } from '../components/GoogleLoginButton';
 import { LoginFormContent } from '../components/LoginFormContent';
 
 const SESSION_ERROR = 'No se pudo iniciar la sesión. Inténtalo de nuevo.';
@@ -82,18 +80,14 @@ export function LoginForm() {
 
   return (
     <AuthCard header={header} footer={footer}>
-      <div className="space-y-4">
-        <GoogleLoginButton />
-        <AuthDivider text="o" />
-        <FormProvider {...methods}>
-          <form onSubmit={methods.handleSubmit(onSubmit)} className="space-y-4">
-            <LoginFormContent
-              disabled={signIn.isPending}
-              error={signIn.error ?? sessionError}
-            />
-          </form>
-        </FormProvider>
-      </div>
+      <FormProvider {...methods}>
+        <form onSubmit={methods.handleSubmit(onSubmit)} className="space-y-4">
+          <LoginFormContent
+            disabled={signIn.isPending}
+            error={signIn.error ?? sessionError}
+          />
+        </form>
+      </FormProvider>
     </AuthCard>
   );
 }
