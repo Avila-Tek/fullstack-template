@@ -25,5 +25,32 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "overrides": {
+    "@jest/reporters": {
+      "glob": "^14.0.7"
+    },
+    "jest-config": {
+      "glob": "^14.0.7"
+    },
+    "jest-runtime": {
+      "glob": "^14.0.7"
+    },
+    "test-exclude": {
+      "glob": "^14.0.7",
+      "minimatch": "^11.0.10"
+    },
+    "tsup": {
+      "esbuild": "^0.28.2"
+    },
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.28.2"
+    },
+    "tsconfck": {
+      "typescript": "^6.0.3"
+    },
+    "@nestjs/cli": {
+      "minimatch": "^11.0.10"
+    }
+  }
 }
