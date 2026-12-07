@@ -101,12 +101,12 @@ docker compose run --rm api node scripts/migrate.mjs
 docker compose up -d
 ```
 
-| Servicio | URL |
-| --- | --- |
-| `api` | http://localhost:8080/api/docs |
-| `client` | http://localhost:3002 |
-| `admin` | http://localhost:3001 |
-| `db` | no se publica; solo es accesible desde la red de Compose |
+| Servicio | URL                                                      |
+| -------- | -------------------------------------------------------- |
+| `api`    | http://localhost:8080/api/docs                           |
+| `client` | http://localhost:3002                                    |
+| `admin`  | http://localhost:3001                                    |
+| `db`     | no se publica; solo es accesible desde la red de Compose |
 
 - Dentro de Compose la API usa `DATABASE=postgresql://postgres:postgres@db:5432/poc`, definido en `docker-compose.yml`. Ese valor sustituye al de `apps/api/.env`, que apunta a `localhost`.
 - La API corre con `NODE_ENV=production`, también definido en `docker-compose.yml`, aunque `apps/api/.env` diga `development`.

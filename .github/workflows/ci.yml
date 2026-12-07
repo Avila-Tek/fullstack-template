@@ -68,7 +68,7 @@ jobs:
       matrix:
         include:
           - app: api
-            build-args: ''
+            build-args: ""
           # NEXT_PUBLIC_API_URL is inlined at build time; this is the local example value.
           - app: client
             build-args: --build-arg NEXT_PUBLIC_API_URL=http://localhost:8080
