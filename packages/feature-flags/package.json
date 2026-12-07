@@ -33,12 +33,12 @@
     "typescript": "6.0.3"
   },
   "dependencies": {
-    "posthog-js": "1.455.4",
+    "posthog-js": "1.457.10",
     "posthog-node": "5.74.0",
     "@repo/utils": "*",
     "@growthbook/growthbook": "1.8.0",
     "@growthbook/growthbook-react": "1.8.0",
     "react": "19.3.1",
-    "next": "16.4.6"
+    "next": "16.5.0"
   }
 }
