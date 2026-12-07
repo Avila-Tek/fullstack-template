@@ -71,8 +71,6 @@ describe('isPublicRoute', () => {
   it.each([
     '/login',
     '/signup',
-    '/verify-email',
-    '/callback',
     '/examples',
     '/examples/sentry-example-page',
   ])('should treat %s as public', (pathname) => {
@@ -85,20 +83,32 @@ describe('isPublicRoute', () => {
     '/dashboard/settings',
     '/examples-private',
     '/login-history',
+    '/forgot-password',
+    '/reset-password',
+    '/verify-email',
+    '/callback',
   ])('should treat %s as private', (pathname) => {
     expect(isPublicRoute(pathname)).toBe(false);
   });
 });
 
 describe('isAuthRoute', () => {
-  it.each(['/login', '/signup', '/forgot-password', '/reset-password'])(
+  it.each(['/login', '/signup'])(
     'should treat %s as an auth route',
     (pathname) => {
       expect(isAuthRoute(pathname)).toBe(true);
     }
   );
 
-  it.each(['/', '/dashboard', '/callback', '/verify-email', '/examples'])(
+  it.each([
+    '/',
+    '/dashboard',
+    '/examples',
+    '/forgot-password',
+    '/reset-password',
+    '/callback',
+    '/verify-email',
+  ])(
     'should not treat %s as an auth route',
     (pathname) => {
       expect(isAuthRoute(pathname)).toBe(false);

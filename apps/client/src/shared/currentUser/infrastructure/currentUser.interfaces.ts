@@ -40,5 +40,4 @@ export type SessionResponse =
  */
 export interface CurrentUserApi {
   getCurrentUser(): Promise<CurrentUserResponse>;
-  getSession(): Promise<SessionResponse>;
 }

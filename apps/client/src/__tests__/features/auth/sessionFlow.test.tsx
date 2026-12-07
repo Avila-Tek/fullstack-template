@@ -33,10 +33,6 @@ jest.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-jest.mock('@/src/features/auth/ui/components/GoogleLoginButton', () => ({
-  GoogleLoginButton: () => null,
-}));
-
 const user = {
   id: 'a3f1c6de-0000-4000-8000-000000000000',
   email: 'user@example.com',

@@ -3,13 +3,14 @@
 import posthog from 'posthog-js';
 import { PostHogProvider } from 'posthog-js/react';
 import React from 'react';
+import { getPostHogConfig } from '../../shared/providerConfig';
 
 /**
  * Configuration options for the feature flag provider.
  */
 export type TFeatureFlagConfig = {
   provider: 'post_hog';
-  token: string;
+  token?: string;
   env?: string | 'prod';
 } & Parameters<typeof posthog.init>['1'];
 
@@ -38,6 +39,13 @@ export type TFeatureFlagContext = {
   useIdUser: (user: any) => void;
 };
 
+// Used while no provider is configured: flags stay off and nothing reaches the SDK.
+export const disabledFeatureFlagContext: TFeatureFlagContext = {
+  useFeatureFlagValue: () => false,
+  useFeatureFlagPayload: () => undefined,
+  useIdUser: () => undefined,
+};
+
 /**
  * Internal context for managing feature flag state.
  */
@@ -54,7 +62,7 @@ export const FeatureFlagContext =
  * Props for the custom PostHog provider component.
  */
 type PostHogProviderProps = {
-  token: string;
+  token?: string;
   children: React.ReactNode;
   env?: string | 'prod';
 } & Parameters<typeof posthog.init>['1'];
@@ -77,14 +85,20 @@ function CustomPostHogProvider({ children, ...props }: PostHogProviderProps) {
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Without a token (local development) PostHog only logs an error on every page.
-      if (props.token) {
-        posthog.init(props.token, {
-          ...props,
-          person_profiles: 'identified_only',
-          capture_pageview: false, // Disable automatic pageview capture, as we capture manually
-        });
+      const postHogConfig = getPostHogConfig({
+        token: props.token,
+        apiHost: props.api_host,
+      });
+      if (!postHogConfig) {
+        ctx.setContext(disabledFeatureFlagContext);
+        return;
       }
+      posthog.init(postHogConfig.token, {
+        ...props,
+        api_host: postHogConfig.apiHost,
+        person_profiles: 'identified_only',
+        capture_pageview: false, // Disable automatic pageview capture, as we capture manually
+      });
       const envPrefix = `${props.env}-`;
       ctx.setContext({
         useFeatureFlagPayload: (name: string) =>

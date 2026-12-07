@@ -4,15 +4,21 @@
 
 import * as Sentry from '@sentry/nextjs';
 import { minimalDataCollection } from '../src/lib/sentry/dataCollection';
+import { getAppSentryDsn } from '../src/lib/sentry/sentryDsn';
 
-Sentry.init({
-  dsn: 'https://348956514402976d0b95732608ff24e2@o437709.ingest.us.sentry.io/4510465354039296',
+const dsn = getAppSentryDsn();
 
-  // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
-  tracesSampleRate: 1,
+// Sentry stays off until NEXT_PUBLIC_SENTRY_DSN holds a valid DSN.
+if (dsn) {
+  Sentry.init({
+    dsn,
 
-  // Minimal data collection: see src/lib/sentry/dataCollection.ts
-  dataCollection: minimalDataCollection,
-});
+    // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
+    tracesSampleRate: 1,
+
+    // Minimal data collection: see src/lib/sentry/dataCollection.ts
+    dataCollection: minimalDataCollection,
+  });
+}
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

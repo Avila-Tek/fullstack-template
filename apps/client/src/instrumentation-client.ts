@@ -4,8 +4,9 @@
 // Para activarlo: define NEXT_PUBLIC_SENTRY_DSN en .env.local
 
 import { minimalDataCollection } from './lib/sentry/dataCollection';
+import { getAppSentryDsn } from './lib/sentry/sentryDsn';
 
-const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+const sentryDsn = getAppSentryDsn();
 
 export const onRouterTransitionStart = (..._args: unknown[]) => {
   // no-op sin Sentry; con DSN se reemplaza tras el import dinámico
