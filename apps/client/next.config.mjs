@@ -1,7 +1,11 @@
+import { resolve } from 'node:path';
 import { withSentryConfig } from '@sentry/nextjs/config';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
+  // Las dependencias viven en el node_modules de la raíz del monorepo.
+  outputFileTracingRoot: resolve(import.meta.dirname, '../../'),
   transpilePackages: ['@repo/ui'],
   webpack: (config) => {
     config.watchOptions = {
