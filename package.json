@@ -48,6 +48,9 @@
     },
     "tsconfck": {
       "typescript": "^6.0.3"
+    },
+    "@nestjs/cli": {
+      "minimatch": "^11.0.10"
     }
   }
 }
