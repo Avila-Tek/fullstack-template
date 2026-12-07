@@ -34,7 +34,7 @@ export class API {
       config.httpClient ??
       new SafeFetchClient({
         baseUrl: config.baseURL,
-        // TODO how to handle getAccessTokenAsync() to get it from the cookies
+        // TODO: server-side token (cookies) is the consumer's job; pass it via config.token
         token: config.token ?? getAccessToken(),
       });
 
