@@ -7,6 +7,7 @@
     "@radix-ui/react-label": "^2.1.17",
     "@radix-ui/react-separator": "^1.2.0",
     "@radix-ui/react-slot": "1.5.0",
+    "@repo/utils": "*",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "input-otp": "^1.5.0",
@@ -25,9 +26,13 @@
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "react-hook-form": "7.92.0",
+    "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "6.0.3",
-    "shadcn": "^4.24.1"
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "react-hook-form": "^7.55.0"
   },
   "exports": {
     "./analytics": "./src/analytics/index.ts",
