@@ -23,10 +23,6 @@ jest.mock('@/src/features/auth/application/useCases/login.useCase', () => ({
   useSignIn: () => ({ mutateAsync: signIn, isPending: false, error: null }),
 }));
 
-jest.mock('@/src/features/auth/ui/components/GoogleLoginButton', () => ({
-  GoogleLoginButton: () => null,
-}));
-
 async function submitLogin(): Promise<void> {
   const user = userEvent.setup();
   render(<LoginForm />);
@@ -84,6 +80,18 @@ describe('LoginForm', () => {
       expect(push).toHaveBeenCalledTimes(1);
     }
   );
+
+  it('should only offer the sign-in options the API supports', () => {
+    render(<LoginForm />);
+
+    expect(screen.queryByRole('button', { name: /google/i })).toBeNull();
+    expect(
+      screen.getAllByRole('link').map((link) => link.getAttribute('href'))
+    ).toEqual(['/signup']);
+    expect(screen.getAllByRole('button', { name: 'Continuar' })).toHaveLength(
+      1
+    );
+  });
 
   it('should not redirect when signing in fails', async () => {
     signIn.mockResolvedValue({ success: false });

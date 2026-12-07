@@ -43,9 +43,20 @@ describe('proxy', () => {
     });
 
     it.each([
+      '/forgot-password',
+      '/reset-password',
+      '/verify-email?email=user%40example.com',
+      '/callback',
+    ])('should treat the example flow route %s as private', (path) => {
+      const target = redirectTarget(proxy(buildRequest(path)));
+
+      expect(target?.pathname).toBe('/login');
+      expect(target?.searchParams.get('callbackUrl')).toBe(path);
+    });
+
+    it.each([
       ...PUBLIC_ROUTES,
       '/examples/sentry-example-page',
-      '/verify-email?email=user%40example.com',
     ])('should let the public route %s through', (path) => {
       const response = proxy(buildRequest(path));
 
@@ -81,8 +92,6 @@ describe('proxy', () => {
       '/',
       '/dashboard',
       '/dashboard/settings?tab=profile',
-      '/callback',
-      '/verify-email',
       '/examples/sentry-example-page',
     ])('should let %s through', (path) => {
       const response = proxy(buildRequest(path, SESSION_COOKIE));

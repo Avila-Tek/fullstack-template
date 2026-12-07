@@ -8,7 +8,6 @@ import {
   FormMessage,
 } from '@repo/ui/components/form';
 import { Input } from '@repo/ui/components/input';
-import Link from 'next/link';
 import { useFormContext } from 'react-hook-form';
 import type { TSignUpForm } from '../../infrastructure/auth.form';
 import { FormError } from './FormError';
@@ -149,7 +148,7 @@ export function SignUpFormContent({ disabled, error }: SignUpFormContentProps) {
 
       <FormError message={error?.message} />
 
-      <div className="pt-2 space-y-4">
+      <div className="pt-2">
         <LoadingButton
           type="submit"
           loading={disabled}
@@ -158,23 +157,6 @@ export function SignUpFormContent({ disabled, error }: SignUpFormContentProps) {
         >
           Comenzar
         </LoadingButton>
-
-        <p className="text-center text-xs txt-quaternary-400 leading-relaxed">
-          Al continuar, aceptas nuestros{' '}
-          <Link
-            href="/terms"
-            className="underline underline-offset-2 hover:txt-tertiary-600"
-          >
-            Términos
-          </Link>{' '}
-          y{' '}
-          <Link
-            href="/privacy"
-            className="underline underline-offset-2 hover:txt-tertiary-600"
-          >
-            Política de Privacidad
-          </Link>
-        </p>
       </div>
     </div>
   );

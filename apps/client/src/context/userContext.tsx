@@ -19,7 +19,6 @@ import type {
   CurrentUser,
 } from '@/src/shared/currentUser/domain/currentUser.model';
 import { type UserSession } from '@/src/shared/currentUser/domain/currentUser.model';
-import { CurrentUserService } from '@/src/shared/currentUser/infrastructure';
 
 interface UserContextState {
   user: CurrentUser | null;
@@ -32,7 +31,6 @@ interface UserContextState {
 interface UserContextActions {
   setSession: (session: UserSession) => Promise<void>;
   clearSession: () => Promise<void>;
-  refreshSession: () => Promise<void>;
   refetchUser: () => Promise<void>;
 }
 
@@ -116,18 +114,6 @@ export function UserProvider({ children }: UserProviderProps) {
     setStatus(authStatusEnumObject.unauthenticated);
   }, [queryClient]);
 
-  const refreshSession = React.useCallback(async () => {
-    try {
-      setStatus(authStatusEnumObject.loading);
-      const session = await CurrentUserService.getSession();
-      await setSession(session);
-      // Also refresh current user data with subscription
-      await refetchUser();
-    } catch {
-      await clearSession();
-    }
-  }, [setSession, clearSession, refetchUser]);
-
   const refetchUserWrapper = React.useCallback(async () => {
     await queryClient.invalidateQueries({
       queryKey: currentUserQueryKey,
@@ -146,7 +132,6 @@ export function UserProvider({ children }: UserProviderProps) {
       isLoading: status === authStatusEnumObject.loading || isUserLoading,
       setSession,
       clearSession,
-      refreshSession,
       refetchUser: refetchUserWrapper,
     }),
     [
@@ -156,7 +141,6 @@ export function UserProvider({ children }: UserProviderProps) {
       isUserLoading,
       setSession,
       clearSession,
-      refreshSession,
       refetchUserWrapper,
     ]
   );

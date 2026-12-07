@@ -1,10 +1,5 @@
-import type {
-  TEmailCallbackQuery,
-  TResetPasswordInput,
-  TRole,
-} from '@repo/schemas';
+import type { TRole } from '@repo/schemas';
 import type { Role, Session, SignUpResult, User } from '../domain/auth.model';
-import type { TEmailCallbackForm, TResetPasswordForm } from './auth.form';
 import type {
   AuthSessionDto,
   AuthUserDto,
@@ -59,30 +54,5 @@ export function toSignUpResultDomain(dto: SignUpResultDto): SignUpResult {
   return {
     user: dto.user ? toUserDomain(dto.user) : null,
     requiresEmailConfirmation: dto.requiresEmailConfirmation,
-  };
-}
-
-/**
- * Transforms form data to API query (tokenHash → token_hash)
- */
-export function toEmailCallbackQuery(
-  form: TEmailCallbackForm
-): TEmailCallbackQuery {
-  return {
-    token_hash: form.tokenHash,
-    type: form.type,
-  };
-}
-
-/**
- * Transforms form data to API input (removes confirmPassword)
- */
-export function toResetPasswordInput(
-  form: TResetPasswordForm
-): TResetPasswordInput {
-  return {
-    email: form.email,
-    otp: form.otp,
-    newPassword: form.newPassword,
   };
 }

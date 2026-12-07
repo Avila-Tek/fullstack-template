@@ -15,6 +15,8 @@ const config: Config = {
   coverageProvider: 'v8',
   testEnvironment: 'jest-fixed-jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  // Tests live in src only; example/ is reference code and is never run.
+  roots: ['<rootDir>/src'],
   testMatch: ['**/__tests__/**/*.(test|spec).[jt]s?(x)'],
   // '/example/' is not anchored to <rootDir>: Jest fails to escape a rootDir that
   // contains a dot folder on Windows (a git worktree, for instance) and would run example/.
