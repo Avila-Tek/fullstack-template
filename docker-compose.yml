@@ -17,7 +17,7 @@ services:
       dockerfile: ./apps/client/Dockerfile
     env_file: ./apps/client/.env.local
     depends_on:
-      - 'api'
+      - "api"
     restart: unless-stopped
     ports:
       - 3000
@@ -27,7 +27,7 @@ services:
       dockerfile: ./apps/admin/Dockerfile
     env_file: ./apps/admin/.env.local
     depends_on:
-      - 'api'
+      - "api"
     restart: unless-stopped
     ports:
       - 3000

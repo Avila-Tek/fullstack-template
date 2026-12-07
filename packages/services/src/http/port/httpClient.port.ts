@@ -85,9 +85,8 @@ export type ExtractEnvelopeData<T> = T extends { success: true; data: infer D }
 /**
  * Infers the output type from a Zod-like schema
  */
-export type InferSchemaOutput<TSchema> = TSchema extends ZodLikeSchema<infer T>
-  ? T
-  : never;
+export type InferSchemaOutput<TSchema> =
+  TSchema extends ZodLikeSchema<infer T> ? T : never;
 
 /**
  * Infers the unwrapped data type from a schema that parses an API envelope.

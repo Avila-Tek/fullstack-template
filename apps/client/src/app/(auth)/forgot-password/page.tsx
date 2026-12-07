@@ -3,8 +3,7 @@ import { ForgotPasswordPage } from '@/src/features/auth/ui/pages/ForgotPasswordP
 
 export const metadata: Metadata = {
   title: 'Forgot Password',
-  description:
-    'Reset your password and get back to building great habits.',
+  description: 'Reset your password and get back to building great habits.',
 };
 
 export default function ForgotPasswordRoute() {
