@@ -54,15 +54,15 @@ describe('proxy', () => {
       expect(target?.searchParams.get('callbackUrl')).toBe(path);
     });
 
-    it.each([
-      ...PUBLIC_ROUTES,
-      '/examples/sentry-example-page',
-    ])('should let the public route %s through', (path) => {
-      const response = proxy(buildRequest(path));
+    it.each([...PUBLIC_ROUTES, '/examples/sentry-example-page'])(
+      'should let the public route %s through',
+      (path) => {
+        const response = proxy(buildRequest(path));
 
-      expect(redirectTarget(response)).toBeNull();
-      expect(response.headers.get('x-middleware-next')).toBe('1');
-    });
+        expect(redirectTarget(response)).toBeNull();
+        expect(response.headers.get('x-middleware-next')).toBe('1');
+      }
+    );
   });
 
   describe('with session', () => {

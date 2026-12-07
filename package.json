@@ -2,14 +2,13 @@
   "name": "with-restful-prisma",
   "private": true,
   "scripts": {
-    "build": "turbo build",
-    "dev": "turbo dev",
-    "lint": "turbo lint",
-    "test": "turbo test",
-    "format": "npx biome format --write \"**/*.{ts,tsx,md}\"",
-    "format-and-lint": "biome check .",
-    "format-and-lint:fix": "biome check . --write",
-    "format-and-lint:error": "biome check . --diagnostic-level=error",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "check": "turbo run typecheck lint test --continue",
+    "check:fix": "biome check --write .",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "test": "turbo run test",
     "prepare": "husky || true"
   },
   "devDependencies": {

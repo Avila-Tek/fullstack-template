@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import {
   clearLocalStorage,
   getLocalStorageItem,
@@ -8,16 +7,18 @@ import {
   setLocalStorageItem,
 } from '@repo/services';
 import { useQueryClient } from '@tanstack/react-query';
-import { removeAccessTokenCookie, setAccessTokenCookie } from '@/src/lib/cookies';
+import * as React from 'react';
+import {
+  removeAccessTokenCookie,
+  setAccessTokenCookie,
+} from '@/src/lib/cookies';
 import { useCurrentUserQuery } from '@/src/shared/currentUser/application/queries/useCurrentUser.query';
 import {
   authStatusEnumObject,
   currentUserQueryKey,
   type TAuthStatusEnum,
 } from '@/src/shared/currentUser/domain/currentUser.constants';
-import type {
-  CurrentUser,
-} from '@/src/shared/currentUser/domain/currentUser.model';
+import type { CurrentUser } from '@/src/shared/currentUser/domain/currentUser.model';
 import { type UserSession } from '@/src/shared/currentUser/domain/currentUser.model';
 
 interface UserContextState {
@@ -120,8 +121,6 @@ export function UserProvider({ children }: UserProviderProps) {
     });
     await refetchUser();
   }, [refetchUser]);
-
-  
 
   const value = React.useMemo<UserContextValue>(
     () => ({

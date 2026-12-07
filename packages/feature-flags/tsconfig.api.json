@@ -6,6 +6,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "tsup.config.ts"],
+  "include": ["src/api/**/*.ts", "src/shared/**/*.ts", "tsup.config.ts"],
   "exclude": ["node_modules"]
 }

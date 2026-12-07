@@ -20,7 +20,11 @@ const config: Config = {
   testMatch: ['**/__tests__/**/*.(test|spec).[jt]s?(x)'],
   // '/example/' is not anchored to <rootDir>: Jest fails to escape a rootDir that
   // contains a dot folder on Windows (a git worktree, for instance) and would run example/.
-  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/', '/example/'],
+  testPathIgnorePatterns: [
+    '<rootDir>/node_modules/',
+    '<rootDir>/.next/',
+    '/example/',
+  ],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },

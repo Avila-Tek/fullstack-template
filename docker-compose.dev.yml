@@ -11,11 +11,11 @@ services:
       POSTGRES_DB: poc
     ports:
       # Cambia POSTGRES_PORT si ya tienes un PostgreSQL en el 5432.
-      - '${POSTGRES_PORT:-5432}:5432'
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - template-db:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d poc']
+      test: ["CMD-SHELL", "pg_isready -U postgres -d poc"]
       interval: 5s
       timeout: 3s
       retries: 10

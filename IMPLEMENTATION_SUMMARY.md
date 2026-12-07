@@ -127,33 +127,33 @@ apps/client/src/
 import {
   requirePermission,
   requireRole,
-} from "@/plugins/routes/middlewares/permissions.middleware";
+} from '@/plugins/routes/middlewares/permissions.middleware';
 
 // Requiere permiso específico
 fastify.get(
-  "/admin/users",
+  '/admin/users',
   {
-    preHandler: requirePermission({ permissionCode: "user:read:any" }),
+    preHandler: requirePermission({ permissionCode: 'user:read:any' }),
   },
-  handler,
+  handler
 );
 
 // Requiere rol específico
 fastify.get(
-  "/admin/dashboard",
+  '/admin/dashboard',
   {
-    preHandler: requireRole({ roleCode: "ADMIN" }),
+    preHandler: requireRole({ roleCode: 'ADMIN' }),
   },
-  handler,
+  handler
 );
 
 // Requiere cualquiera de los permisos
 fastify.post(
-  "/users",
+  '/users',
   {
-    preHandler: requireAnyPermission(["user:create", "user:admin:create"]),
+    preHandler: requireAnyPermission(['user:create', 'user:admin:create']),
   },
-  handler,
+  handler
 );
 ```
 
@@ -164,13 +164,13 @@ import {
   useRole,
   usePermission,
   useIsAdmin,
-} from "@/src/features/auth/application/hooks/useRole";
+} from '@/src/features/auth/application/hooks/useRole';
 
 // Obtener información del rol
 const { role, roleCode, permissions, isAdmin } = useRole(currentUser);
 
 // Verificar permiso específico
-const { hasPermission } = usePermission(currentUser, "admin:access");
+const { hasPermission } = usePermission(currentUser, 'admin:access');
 
 // Verificar si es admin
 const isAdminUser = useIsAdmin(currentUser);
@@ -203,19 +203,19 @@ import { RequireRole, RequirePermission, RequireAdmin } from '@/src/features/aut
 import {
   useRoleRedirect,
   useAdminGuard,
-} from "@/src/features/auth/application/hooks/useRoleRedirect";
+} from '@/src/features/auth/application/hooks/useRoleRedirect';
 
 // Redirigir según rol post-login
 useRoleRedirect({
   user: currentUser,
-  adminPath: "/admin/dashboard",
-  userPath: "/dashboard",
+  adminPath: '/admin/dashboard',
+  userPath: '/dashboard',
 });
 
 // Proteger ruta de admin
 useAdminGuard({
   user: currentUser,
-  redirectTo: "/admin/login",
+  redirectTo: '/admin/login',
 });
 ```
 

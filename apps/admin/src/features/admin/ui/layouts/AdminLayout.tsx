@@ -6,10 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { canAccessAdminPanel } from '../../domain/adminAccess';
-import {
-  ADMIN_NAV_ITEMS,
-  isActiveNavItem,
-} from '../../domain/adminNavigation';
+import { ADMIN_NAV_ITEMS, isActiveNavItem } from '../../domain/adminNavigation';
 
 interface AdminLayoutProps {
   children: ReactNode;

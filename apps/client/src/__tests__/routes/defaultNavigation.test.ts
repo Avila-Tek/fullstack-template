@@ -48,9 +48,7 @@ function hasPage(route: string): boolean {
   return pageRoutes.includes(route);
 }
 
-const sourceFiles = listFiles(SRC_DIR).filter((file) =>
-  /\.tsx?$/.test(file)
-);
+const sourceFiles = listFiles(SRC_DIR).filter((file) => /\.tsx?$/.test(file));
 const pageRoutes = listFiles(APP_DIR)
   .filter((file) => file.endsWith(`${sep}page.tsx`))
   .map(toRoute);

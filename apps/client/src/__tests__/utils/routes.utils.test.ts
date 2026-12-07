@@ -68,14 +68,12 @@ describe('resolvePostAuthRedirect', () => {
 });
 
 describe('isPublicRoute', () => {
-  it.each([
-    '/login',
-    '/signup',
-    '/examples',
-    '/examples/sentry-example-page',
-  ])('should treat %s as public', (pathname) => {
-    expect(isPublicRoute(pathname)).toBe(true);
-  });
+  it.each(['/login', '/signup', '/examples', '/examples/sentry-example-page'])(
+    'should treat %s as public',
+    (pathname) => {
+      expect(isPublicRoute(pathname)).toBe(true);
+    }
+  );
 
   it.each([
     '/',
@@ -108,10 +106,7 @@ describe('isAuthRoute', () => {
     '/reset-password',
     '/callback',
     '/verify-email',
-  ])(
-    'should not treat %s as an auth route',
-    (pathname) => {
-      expect(isAuthRoute(pathname)).toBe(false);
-    }
-  );
+  ])('should not treat %s as an auth route', (pathname) => {
+    expect(isAuthRoute(pathname)).toBe(false);
+  });
 });

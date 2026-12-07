@@ -24,7 +24,10 @@
   },
   "license": "MIT",
   "scripts": {
-    "build": ""
+    "build": "",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit -p tsconfig.api.json && tsc --noEmit -p tsconfig.web.json"
   },
   "devDependencies": {
     "@repo/typescript-config": "*",

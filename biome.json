@@ -11,7 +11,11 @@
       "!**/*.js",
       "!dist/**",
       "!.next/**",
-      "!**/node_modules/"
+      "!**/node_modules/",
+      "!.claude/**",
+      "!.opencode/**",
+      "!skills/**",
+      "!docs/agents/**"
     ]
   },
   "formatter": {
@@ -127,11 +131,7 @@
       "quoteStyle": "single",
       "attributePosition": "auto"
     },
-    "globals": [
-      "React",
-      "JSX",
-      "jest"
-    ]
+    "globals": ["React", "JSX", "jest"]
   },
   "css": {
     "parser": {

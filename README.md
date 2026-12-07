@@ -2,11 +2,11 @@
 
 Monorepo con Turborepo y npm workspaces: una API en NestJS y dos frontends en Next.js. La estructura y las convenciones están en [CLAUDE.md](./CLAUDE.md).
 
-| App | Qué es | Puerto local |
-| --- | --- | --- |
-| `apps/api` | API (NestJS, Drizzle, PostgreSQL) | 8080 |
-| `apps/client` | Frontend de usuario (Next.js) | 3002 |
-| `apps/admin` | Frontend de administración (Next.js) | 3001 |
+| App           | Qué es                               | Puerto local |
+| ------------- | ------------------------------------ | ------------ |
+| `apps/api`    | API (NestJS, Drizzle, PostgreSQL)    | 8080         |
+| `apps/client` | Frontend de usuario (Next.js)        | 3002         |
+| `apps/admin`  | Frontend de administración (Next.js) | 3001         |
 
 ## Requisitos
 
@@ -86,12 +86,12 @@ Los paquetes compartidos se compilan una vez al arrancar. Si cambias uno, reinic
 
 La plantilla trae un único flujo completo, con contraseña. Cada control visible en `client` llama a una operación que existe en la API:
 
-| Control | Ruta de `client` | Operación de la API |
-| --- | --- | --- |
-| Formulario "Crea una cuenta" | `/signup` | `POST /api/v1/auth/sign-up` y, a continuación, `POST /api/v1/auth/sign-in` |
-| Formulario "Bienvenido de vuelta" | `/login` | `POST /api/v1/auth/sign-in` |
-| Carga de una página privada | `/dashboard` | `GET /api/v1/auth/current-user` |
-| Botón "Cerrar sesión" | `/dashboard` | `POST /api/v1/auth/sign-out` |
+| Control                           | Ruta de `client` | Operación de la API                                                        |
+| --------------------------------- | ---------------- | -------------------------------------------------------------------------- |
+| Formulario "Crea una cuenta"      | `/signup`        | `POST /api/v1/auth/sign-up` y, a continuación, `POST /api/v1/auth/sign-in` |
+| Formulario "Bienvenido de vuelta" | `/login`         | `POST /api/v1/auth/sign-in`                                                |
+| Carga de una página privada       | `/dashboard`     | `GET /api/v1/auth/current-user`                                            |
+| Botón "Cerrar sesión"             | `/dashboard`     | `POST /api/v1/auth/sign-out`                                               |
 
 Cómo se comporta la sesión:
 
@@ -125,10 +125,10 @@ npx turbo build
 
 La plantilla nació de un producto de muestra para seguir hábitos. Lo que queda de él está separado del código activo y se puede borrar entero:
 
-| Qué | Dónde |
-| --- | --- |
+| Qué                                                        | Dónde                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Pantallas, componentes y servicios del producto de muestra | `apps/client/example/` y `apps/admin/example/`, salvo `apps/client/example/authFlows` y `apps/admin/example/adminPanel`, que son los otros dos ejemplos de la lista anterior. No se compilan, no se analizan con Biome y Jest no ejecuta sus pruebas. |
-| Contrato de búsqueda en Algolia con el índice `habits` | `packages/schemas/src/examples/habitsSearch.ts`. No está en la entrada pública de `@repo/schemas`: se importa desde `@repo/schemas/examples/habitsSearch`. |
+| Contrato de búsqueda en Algolia con el índice `habits`     | `packages/schemas/src/examples/habitsSearch.ts`. No está en la entrada pública de `@repo/schemas`: se importa desde `@repo/schemas/examples/habitsSearch`.                                                                                            |
 
 Para retirarlo:
 
@@ -155,11 +155,11 @@ El dashboard de `client` (`/dashboard`) y las páginas de `src/app/examples/` de
 
 `client` y `admin` arrancan sin telemetría. Cada proveedor se activa solo cuando sus variables de `.env.local` tienen un valor válido; con un valor vacío, un marcador antiguo (`toBeModified`, `insertYourDNS`) o mal formado, el SDK no se inicializa y no hace ninguna solicitud. Las variables `NEXT_PUBLIC_*` se fijan al compilar: reinicia o recompila tras cambiarlas.
 
-| Proveedor | Para qué | Variables (todas obligatorias para activarlo) | Estado |
-| --- | --- | --- | --- |
-| PostHog | Analítica y feature flags en el navegador | `NEXT_PUBLIC_POSTHOG_KEY` y `NEXT_PUBLIC_POSTHOG_HOST` (URL `http(s)` o ruta de proxy propia como `/ingest`) | Conectado en `client` y `admin` |
-| Sentry | Errores en navegador, servidor y Edge | `NEXT_PUBLIC_SENTRY_DSN` (DSN completo: `https://<clave>@<host>/<id numérico>`) | Conectado en `client` y `admin`, con recopilación mínima (`src/lib/sentry/dataCollection.ts`) |
-| GrowthBook | Alternativa a PostHog para feature flags | `NEXT_PUBLIC_API_HOST` (URL `http(s)`) y `NEXT_PUBLIC_CLIENT_KEY` | Incluido en `packages/feature-flags`, sin conectar en las apps |
+| Proveedor  | Para qué                                  | Variables (todas obligatorias para activarlo)                                                                | Estado                                                                                        |
+| ---------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| PostHog    | Analítica y feature flags en el navegador | `NEXT_PUBLIC_POSTHOG_KEY` y `NEXT_PUBLIC_POSTHOG_HOST` (URL `http(s)` o ruta de proxy propia como `/ingest`) | Conectado en `client` y `admin`                                                               |
+| Sentry     | Errores en navegador, servidor y Edge     | `NEXT_PUBLIC_SENTRY_DSN` (DSN completo: `https://<clave>@<host>/<id numérico>`)                              | Conectado en `client` y `admin`, con recopilación mínima (`src/lib/sentry/dataCollection.ts`) |
+| GrowthBook | Alternativa a PostHog para feature flags  | `NEXT_PUBLIC_API_HOST` (URL `http(s)`) y `NEXT_PUBLIC_CLIENT_KEY`                                            | Incluido en `packages/feature-flags`, sin conectar en las apps                                |
 
 - Sin PostHog, `useFeatureFlagValue` devuelve `false` y `useFeatureFlagPayload` devuelve `undefined`.
 - `SENTRY_AUTH_TOKEN` solo sirve para subir source maps en el build de producción; no activa Sentry. Antes de usarlo, cambia `org` y `project` en `next.config.mjs`.
@@ -184,12 +184,12 @@ docker compose run --rm api node scripts/migrate.mjs
 docker compose up -d
 ```
 
-| Servicio | URL |
-| --- | --- |
-| `api` | http://localhost:8080/api/docs |
-| `client` | http://localhost:3002 |
-| `admin` | http://localhost:3001 |
-| `db` | no se publica; solo es accesible desde la red de Compose |
+| Servicio | URL                                                      |
+| -------- | -------------------------------------------------------- |
+| `api`    | http://localhost:8080/api/docs                           |
+| `client` | http://localhost:3002                                    |
+| `admin`  | http://localhost:3001                                    |
+| `db`     | no se publica; solo es accesible desde la red de Compose |
 
 - Dentro de Compose la API usa `DATABASE=postgresql://postgres:postgres@db:5432/poc`, definido en `docker-compose.yml`. Ese valor sustituye al de `apps/api/.env`, que apunta a `localhost`.
 - La API corre con `NODE_ENV=production`, también definido en `docker-compose.yml`, aunque `apps/api/.env` diga `development`.
@@ -208,9 +208,56 @@ docker compose up -d
 
 ```bash
 npx turbo build
-npx turbo typecheck lint test
+npm run check
 ```
 
-Ejecuta el build primero: si se lanza a la vez que el typecheck, este da errores falsos. El hook de `pre-push` ejecuta los tests y bloquea el push si alguno falla.
+`npm run check` ejecuta `turbo run typecheck lint test --continue`: typecheck, lint y tests en cada workspace. Si una tarea falla, las demás siguen, y al final Turbo muestra el resultado de cada una por workspace. Ejecuta el build primero: si se lanza a la vez que el typecheck, este da errores falsos.
+
+Las comprobaciones son de solo lectura: no modifican archivos, así que después de ejecutarlas `git status --porcelain` sigue vacío.
+
+| Tarea       | Qué ejecuta                                         | Dónde                                                                                                                                      |
+| ----------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `typecheck` | `tsc --noEmit`                                      | `api`, `client`, `admin`, `auth`, `feature-flags`, `schemas`, `services`, `ui` y `utils`                                                   |
+| `lint`      | `biome check .`: reglas, formato y orden de imports | Los mismos nueve workspaces. Además, `//#lint` revisa el repo entero desde la raíz, incluidos los archivos que no son de ningún workspace. |
+| `test`      | Vitest en `api`, Jest en `client` y `admin`         | Los workspaces que tienen tests                                                                                                            |
+
+Para un solo workspace:
+
+```bash
+npx turbo run typecheck lint test --filter @repo/client
+```
+
+Las correcciones automáticas son un comando aparte, el único que escribe archivos:
+
+```bash
+npm run check:fix
+```
+
+El hook de `pre-push` ejecuta `turbo run typecheck lint test` y bloquea el push si algo falla.
 
 La CI (`.github/workflows/ci.yml`) repite estas comprobaciones sin caché en cada pull request y en cada push a `feature/update-dependencys` y `main`, con Node 24.23.0 y npm 11.5.2. Además exige `npm audit --omit=dev --audit-level=high` sin hallazgos, muestra el `npm audit` completo sin bloquear y construye las tres imágenes de Docker.
+
+### Qué no revisa Biome
+
+| Qué                                                                        | Por qué                                                                                                                                                                                            |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.claude/`, `.opencode/`, `skills/`, `docs/agents/` y `apps/*/agent_docs/` | Recursos de agentes. Se copian de sus fuentes y se actualizan allí.                                                                                                                                |
+| `apps/api/drizzle/`                                                        | Lo genera `drizzle-kit`.                                                                                                                                                                           |
+| `apps/api/example/`, `apps/client/example/` y `apps/admin/example/`        | Código de ejemplo fuera de la app.                                                                                                                                                                 |
+| Archivos `.js`, `dist/`, `.next/` y `node_modules/`                        | Salida de compilación y dependencias.                                                                                                                                                              |
+| Formato y orden de imports en `apps/api`                                   | Temporal. Las reglas de lint sí se aplican. Para activarlo, pon `"enabled": true` en `formatter` y en `assist` de `apps/api/biome.json`, ejecuta `npm run check:fix` y súbelo en un commit aparte. |
+
+## Iniciar un proyecto desde la plantilla
+
+Las guías de agentes apuntan al repositorio de la plantilla, `Avila-Tek/fullstack-template`. Antes de crear, clasificar o delegar issues en el proyecto nuevo, a personas o a agentes, configura su propio tracker. Si no, los issues acaban en el repositorio de la plantilla.
+
+1. En [`CLAUDE.md`](./CLAUDE.md), sección "Issue tracker", sustituye `Avila-Tek/fullstack-template` por el repositorio del proyecto y quita el aviso que hay debajo.
+2. En [`docs/agents/issue-tracker.md`](./docs/agents/issue-tracker.md), sección "Este repo", sustituye `Repo:` por el repositorio del proyecto.
+3. Haz que `gh` use ese repositorio. Si el clon conserva un remoto de la plantilla, `gh` puede elegir ese:
+
+   ```bash
+   gh repo set-default <organización>/<repositorio>
+   gh repo view --json nameWithOwner
+   ```
+
+4. Habilita los sub-issues y las dependencias nativas del repositorio, como indica la misma sección "Este repo".

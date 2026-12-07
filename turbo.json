@@ -2,8 +2,7 @@
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
   "tasks": {
-    "//#format-and-lint": {},
-    "//#format-and-lint:fix": {
+    "//#lint": {
       "cache": false
     },
     "build": {
@@ -114,6 +113,9 @@
     },
     "lint": {
       "dependsOn": []
+    },
+    "lint:fix": {
+      "cache": false
     },
     "typecheck": {
       "dependsOn": ["^build"],

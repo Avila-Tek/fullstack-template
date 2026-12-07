@@ -1,1 +1,3 @@
+# Biome exige LF (formatter.lineEnding): sin esto, un clon en Windows con core.autocrlf=true falla el lint.
+* text=auto eol=lf
 .husky/* text eol=lf

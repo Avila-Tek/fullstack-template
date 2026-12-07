@@ -1,7 +1,5 @@
 {
-  "conventionalCommits.scopes": [
-    "api"
-  ],
+  "conventionalCommits.scopes": ["api"],
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "biomejs.biome",
   "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },

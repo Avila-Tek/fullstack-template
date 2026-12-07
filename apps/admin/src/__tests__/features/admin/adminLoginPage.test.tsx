@@ -18,9 +18,12 @@ jest.mock('next/navigation', () => ({
   useRouter: () => ({ push }),
 }));
 
-jest.mock('@/src/features/auth/application/mutations/useLogin.mutation', () => ({
-  useSignInMutation: () => ({ mutateAsync: signIn, isPending: false }),
-}));
+jest.mock(
+  '@/src/features/auth/application/mutations/useLogin.mutation',
+  () => ({
+    useSignInMutation: () => ({ mutateAsync: signIn, isPending: false }),
+  })
+);
 
 jest.mock('@/src/shared/hooks/useUser', () => ({
   useUser: () => ({

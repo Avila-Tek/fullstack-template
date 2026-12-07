@@ -8,10 +8,10 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!dist"]
+		"includes": ["**", "!dist", "!drizzle", "!example"]
 	},
 	"formatter": {
-		"enabled": true,
+		"enabled": false,
 		"indentStyle": "tab"
 	},
 	"linter": {
@@ -32,7 +32,7 @@
 		}
 	},
 	"assist": {
-		"enabled": true,
+		"enabled": false,
 		"actions": {
 			"source": {
 				"organizeImports": "on"

@@ -17,9 +17,11 @@ A **Next.js 16 (App Router)** frontend inside a Turborepo monorepo. Optimize for
 - **shadcn/ui** (via our shared UI package when available)
 - **@tanstack/react-query** (server-state caching)
 - **react-hook-form + zod** (forms + validation)
-- **Auth:** better-auth
+- **Auth:** JWT issued by the NestJS API (`apps/api`), not better-auth. It is stored in an HttpOnly cookie (`src/lib/cookies.ts`) that `src/proxy.ts` checks to protect private routes.
 
 Repo tooling (already configured): **Turborepo**, **npm workspaces**, **Biome**, **Renovate**.
+
+Local URL: http://localhost:3002 (`npm run dev --workspace @repo/client`). The API runs on http://localhost:8080.
 
 ---
 
@@ -30,7 +32,7 @@ Follow **Research → Plan → Implement → Validate**.
 1. **Research**: read existing code + patterns first.
 2. **Plan**: write a short plan (steps + files to touch + risks) and ask for approval.
 3. **Implement**: smallest consistent change.
-4. **Validate**: typecheck + lint (+ tests when present).
+4. **Validate**: `npx turbo run typecheck lint test --filter @repo/client`, or `npm run check` from the repo root.
 
 **Never** start a dev server or curl a local endpoint.
 

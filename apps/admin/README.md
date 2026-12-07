@@ -36,15 +36,15 @@ La plantilla no trae forma de crear administradores.
 
 ## Qué es ejemplo y qué es base
 
-| Parte | Archivos | Tipo |
-| --- | --- | --- |
-| Regla de rol `ADMIN` | `src/features/admin/domain/adminAccess.ts` | Ejemplo |
-| Pantallas del panel | `src/features/admin/ui`, `src/app/admin`, `src/app/(auth)/login` | Ejemplo |
-| Menú lateral | `src/features/admin/domain/adminNavigation.ts` | Ejemplo |
-| Entradas de menú sin pantalla (Usuarios, Planes, Roles y Permisos) | `example/adminPanel/sampleNavItems.ts` | Ejemplo, fuera de la navegación |
-| Roles `USER` y `ADMIN`, guardas y hooks de rol | `packages/auth` | Ejemplo compartido |
-| Inicio y cierre de sesión | `src/features/auth` | Base |
-| Sesión, usuario actual, cliente de la API, proveedores | `src/context`, `src/shared`, `src/lib` | Base |
+| Parte                                                              | Archivos                                                         | Tipo                            |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------- | ------------------------------- |
+| Regla de rol `ADMIN`                                               | `src/features/admin/domain/adminAccess.ts`                       | Ejemplo                         |
+| Pantallas del panel                                                | `src/features/admin/ui`, `src/app/admin`, `src/app/(auth)/login` | Ejemplo                         |
+| Menú lateral                                                       | `src/features/admin/domain/adminNavigation.ts`                   | Ejemplo                         |
+| Entradas de menú sin pantalla (Usuarios, Planes, Roles y Permisos) | `example/adminPanel/sampleNavItems.ts`                           | Ejemplo, fuera de la navegación |
+| Roles `USER` y `ADMIN`, guardas y hooks de rol                     | `packages/auth`                                                  | Ejemplo compartido              |
+| Inicio y cierre de sesión                                          | `src/features/auth`                                              | Base                            |
+| Sesión, usuario actual, cliente de la API, proveedores             | `src/context`, `src/shared`, `src/lib`                           | Base                            |
 
 La carpeta `example/` no se compila ni se ejecuta en los tests.
 
