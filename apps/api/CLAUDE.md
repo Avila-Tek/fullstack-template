@@ -18,17 +18,23 @@ You are a pragmatic senior engineer. Prefer small, verifiable changes. Avoid ove
 - Workflow & git conventions: `docs/agent/WORKFLOW.md`
 - Code Style: `docs/agent/CODE_STYLE.md`
 
-## Commands
-Run from repo root unless noted.
+## Stack
+- NestJS on Express, Drizzle ORM + PostgreSQL, Vitest.
+- Auth: the API issues a JWT on sign-in/sign-up and validates it on protected routes.
+- Local URL: http://localhost:8080 (Swagger at `/api/docs`).
 
-- Unit tests: `npm test` (turbo test)
-- Lint: `npm run lint` (turbo lint)
-- Format check/fix (when touching lots of files):
-  - check: `npm run format-and-lint` (biome check)
-  - fix: `npm run format:fix` (biome format --write)
-    API-specific (apps/api):
-- Typecheck: `npm -C apps/api run check:types` (tsc --noEmit)
-- Tests only for API: `npm -C apps/api test` (vitest)
+## Commands
+Run from repo root unless noted. All checks are read-only.
+
+- All workspaces (typecheck + lint + tests): `npm run check`
+- API only:
+  - Typecheck: `npm -C apps/api run typecheck` (tsc --noEmit)
+  - Lint: `npm -C apps/api run lint` (biome check)
+  - Tests: `npm -C apps/api test` (vitest)
+- Auto-fix (writes files): `npm run check:fix`
+
+Formatting and import order are not enforced in `apps/api` yet
+(`apps/api/biome.json` turns the formatter and assist off); lint rules are.
 
 ## Response style (cost control)
 - Default: concise.

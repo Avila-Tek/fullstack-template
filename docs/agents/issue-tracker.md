@@ -163,6 +163,9 @@ tiempo sin mantener un campo aparte.
 
 ### Este repo
 
+> En un proyecto creado desde la plantilla, cambia este repo por el del proyecto antes de crear,
+> clasificar o delegar issues (README, "Iniciar un proyecto desde la plantilla").
+
 - Repo: `Avila-Tek/fullstack-template`
 - **El mapa activo se encuentra por label**, nunca por número anotado acá:
   `gh issue list --label wayfinder:map --state open`.

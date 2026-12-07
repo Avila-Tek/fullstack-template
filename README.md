@@ -2,11 +2,11 @@
 
 Monorepo con Turborepo y npm workspaces: una API en NestJS y dos frontends en Next.js. La estructura y las convenciones están en [CLAUDE.md](./CLAUDE.md).
 
-| App | Qué es | Puerto local |
-| --- | --- | --- |
-| `apps/api` | API (NestJS, Drizzle, PostgreSQL) | 8080 |
-| `apps/client` | Frontend de usuario (Next.js) | 3002 |
-| `apps/admin` | Frontend de administración (Next.js) | 3001 |
+| App           | Qué es                               | Puerto local |
+| ------------- | ------------------------------------ | ------------ |
+| `apps/api`    | API (NestJS, Drizzle, PostgreSQL)    | 8080         |
+| `apps/client` | Frontend de usuario (Next.js)        | 3002         |
+| `apps/admin`  | Frontend de administración (Next.js) | 3001         |
 
 ## Requisitos
 
@@ -89,7 +89,54 @@ npm run dev --workspace @repo/client
 
 ```bash
 npx turbo build
-npx turbo typecheck lint test
+npm run check
 ```
 
-Ejecuta el build primero: si se lanza a la vez que el typecheck, este da errores falsos. El hook de `pre-push` ejecuta los tests y bloquea el push si alguno falla.
+`npm run check` ejecuta `turbo run typecheck lint test --continue`: typecheck, lint y tests en cada workspace. Si una tarea falla, las demás siguen, y al final Turbo muestra el resultado de cada una por workspace. Ejecuta el build primero: si se lanza a la vez que el typecheck, este da errores falsos.
+
+Las comprobaciones son de solo lectura: no modifican archivos, así que después de ejecutarlas `git status --porcelain` sigue vacío.
+
+| Tarea       | Qué ejecuta                                         | Dónde                                                                                                                                      |
+| ----------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `typecheck` | `tsc --noEmit`                                      | `api`, `client`, `admin`, `auth`, `feature-flags`, `schemas`, `services`, `ui` y `utils`                                                   |
+| `lint`      | `biome check .`: reglas, formato y orden de imports | Los mismos nueve workspaces. Además, `//#lint` revisa el repo entero desde la raíz, incluidos los archivos que no son de ningún workspace. |
+| `test`      | Vitest en `api`, Jest en `client` y `admin`         | Los workspaces que tienen tests                                                                                                            |
+
+Para un solo workspace:
+
+```bash
+npx turbo run typecheck lint test --filter @repo/client
+```
+
+Las correcciones automáticas son un comando aparte, el único que escribe archivos:
+
+```bash
+npm run check:fix
+```
+
+El hook de `pre-push` ejecuta `turbo run typecheck lint test` y bloquea el push si algo falla.
+
+### Qué no revisa Biome
+
+| Qué                                                                        | Por qué                                                                                                                                                                                            |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.claude/`, `.opencode/`, `skills/`, `docs/agents/` y `apps/*/agent_docs/` | Recursos de agentes. Se copian de sus fuentes y se actualizan allí.                                                                                                                                |
+| `apps/api/drizzle/`                                                        | Lo genera `drizzle-kit`.                                                                                                                                                                           |
+| `apps/api/example/`, `apps/client/example/` y `apps/admin/example/`        | Código de ejemplo fuera de la app.                                                                                                                                                                 |
+| Archivos `.js`, `dist/`, `.next/` y `node_modules/`                        | Salida de compilación y dependencias.                                                                                                                                                              |
+| Formato y orden de imports en `apps/api`                                   | Temporal. Las reglas de lint sí se aplican. Para activarlo, pon `"enabled": true` en `formatter` y en `assist` de `apps/api/biome.json`, ejecuta `npm run check:fix` y súbelo en un commit aparte. |
+
+## Iniciar un proyecto desde la plantilla
+
+Las guías de agentes apuntan al repositorio de la plantilla, `Avila-Tek/fullstack-template`. Antes de crear, clasificar o delegar issues en el proyecto nuevo, a personas o a agentes, configura su propio tracker. Si no, los issues acaban en el repositorio de la plantilla.
+
+1. En [`CLAUDE.md`](./CLAUDE.md), sección "Issue tracker", sustituye `Avila-Tek/fullstack-template` por el repositorio del proyecto y quita el aviso que hay debajo.
+2. En [`docs/agents/issue-tracker.md`](./docs/agents/issue-tracker.md), sección "Este repo", sustituye `Repo:` por el repositorio del proyecto.
+3. Haz que `gh` use ese repositorio. Si el clon conserva un remoto de la plantilla, `gh` puede elegir ese:
+
+   ```bash
+   gh repo set-default <organización>/<repositorio>
+   gh repo view --json nameWithOwner
+   ```
+
+4. Habilita los sub-issues y las dependencias nativas del repositorio, como indica la misma sección "Este repo".
