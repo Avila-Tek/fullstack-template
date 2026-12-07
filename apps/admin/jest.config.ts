@@ -18,7 +18,9 @@ const config: Config = {
   // Tests live in src only; example/ is reference code and is never run.
   roots: ['<rootDir>/src'],
   testMatch: ['**/__tests__/**/*.(test|spec).[jt]s?(x)'],
-  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/', '<rootDir>/example/'],
+  // '/example/' is not anchored to <rootDir>: Jest fails to escape a rootDir that
+  // contains a dot folder on Windows (a git worktree, for instance) and would run example/.
+  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/', '/example/'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },

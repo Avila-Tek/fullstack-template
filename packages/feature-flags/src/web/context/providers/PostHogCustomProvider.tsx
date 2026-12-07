@@ -3,13 +3,17 @@
 import posthog from 'posthog-js';
 import { PostHogProvider } from 'posthog-js/react';
 import React from 'react';
-import { FeatureFlagContext } from '../FeatureFlagContext';
+import { getPostHogConfig } from '../../../shared/providerConfig';
+import {
+  disabledFeatureFlagContext,
+  FeatureFlagContext,
+} from '../FeatureFlagContext';
 
 /**
  * Props for the custom PostHog provider component.
  */
 type PostHogProviderProps = {
-  token: string;
+  token?: string;
   children: React.ReactNode;
 } & Parameters<typeof posthog.init>['1'];
 
@@ -35,14 +39,20 @@ export function CustomPostHogProvider({
   // biome-ignore lint/correctness/useExhaustiveDependencies: This is need for init posthog
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Without a token (local development) PostHog only logs an error on every page.
-      if (props.token) {
-        posthog.init(props.token, {
-          ...props,
-          person_profiles: 'identified_only',
-          capture_pageview: false, // Disable automatic pageview capture, as we capture manually
-        });
+      const postHogConfig = getPostHogConfig({
+        token: props.token,
+        apiHost: props.api_host,
+      });
+      if (!postHogConfig) {
+        ctx.setContext(disabledFeatureFlagContext);
+        return;
       }
+      posthog.init(postHogConfig.token, {
+        ...props,
+        api_host: postHogConfig.apiHost,
+        person_profiles: 'identified_only',
+        capture_pageview: false, // Disable automatic pageview capture, as we capture manually
+      });
       ctx.setContext({
         useFeatureFlagPayload: function (name: string) {
           return posthog.getFeatureFlagPayload(name);
@@ -60,7 +70,7 @@ export function CustomPostHogProvider({
         },
       });
     }
-  }, [ctx.setContext, props.token]);
+  }, [ctx.setContext, props.token, props.api_host]);
 
   return <PostHogProvider client={posthog}>{children}</PostHogProvider>;
 }

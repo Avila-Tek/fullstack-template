@@ -6,7 +6,11 @@ import {
   GrowthBookProvider,
 } from '@growthbook/growthbook-react';
 import React from 'react';
-import { FeatureFlagContext } from '../FeatureFlagContext';
+import { getGrowthBookConfig } from '../../../shared/providerConfig';
+import {
+  disabledFeatureFlagContext,
+  FeatureFlagContext,
+} from '../FeatureFlagContext';
 
 /**
  * Props for the custom GrowthBook provider component.
@@ -37,6 +41,14 @@ export function CustomGrowthBookProvider({
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
+      const growthBookConfig = getGrowthBookConfig({
+        clientKey: props.clientKey,
+        apiHost: props.apiHost,
+      });
+      if (!growthBookConfig) {
+        ctx.setContext(disabledFeatureFlagContext);
+        return;
+      }
       gb = new GrowthBook({
         enableDevMode: true,
         // Only required for A/B testing
@@ -48,6 +60,7 @@ export function CustomGrowthBookProvider({
           });
         },
         ...props,
+        ...growthBookConfig,
       });
       gb.init({ streaming: true })
         .then((_res) => console.log('GrowthBook initialize'))
