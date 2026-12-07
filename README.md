@@ -10,8 +10,9 @@ Monorepo con Turborepo y npm workspaces: una API en NestJS y dos frontends en Ne
 
 ## Requisitos
 
-- Node 22.22.3 o superior.
-- npm 11.
+- Node 24.23.0 (LTS). `.nvmrc` y `.node-version` fijan esa versión: `nvm use` o `fnm use` la seleccionan. `engines` admite `^24.23.0`.
+- npm 11.5.2, el del campo `packageManager`: `npm install --global npm@11.5.2`.
+- Turbo 2.11.13 se instala con las dependencias. Comprueba las versiones con `node -v`, `npm -v` y `npx turbo --version`.
 - PostgreSQL 16. Puedes usar el de `docker-compose.dev.yml`, que necesita Docker.
 
 ## Arranque en local
@@ -128,3 +129,5 @@ npx turbo typecheck lint test
 ```
 
 Ejecuta el build primero: si se lanza a la vez que el typecheck, este da errores falsos. El hook de `pre-push` ejecuta los tests y bloquea el push si alguno falla.
+
+La CI (`.github/workflows/ci.yml`) repite estas comprobaciones sin caché en cada pull request y en cada push a `feature/update-dependencys` y `main`, con Node 24.23.0 y npm 11.5.2. Además exige `npm audit --omit=dev --audit-level=high` sin hallazgos, muestra el `npm audit` completo sin bloquear y construye las tres imágenes de Docker.
