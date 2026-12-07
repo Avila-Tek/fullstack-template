@@ -33,6 +33,9 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['src/test/**/*.test.ts'],
+    // Los tests que compilan módulos reales de Nest tardan más de los 5 s por
+    // defecto cuando su primera importación coincide con otras tareas de Turbo.
+    testTimeout: 30_000,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
