@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - feature/update-dependencys
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Build, typecheck, lint, test and audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Same npm as the packageManager field of the root manifest.
+      - name: Install npm 11.5.2
+        run: npm install --global npm@11.5.2
+
+      - name: Check Node and npm versions
+        run: |
+          echo "node $(node -v)"
+          echo "npm $(npm -v)"
+          test "$(node -v)" = "v24.23.0"
+          test "$(npm -v)" = "11.5.2"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Print Turbo version
+        run: npx --offline turbo --version
+
+      - name: Build
+        run: npm run build -- --force
+
+      - name: Typecheck, lint and test
+        run: npx --offline turbo typecheck lint test --force
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      # Dev-only high findings are tracked in issue #87, so this step reports without failing.
+      - name: Audit all dependencies (report only)
+        # Block scalar: in a plain one, " #87" would start a YAML comment and cut the command.
+        run: |
+          npm audit || echo "::warning::npm audit reported findings in the full tree (see issue #87)"
+
+  docker:
+    name: Docker image (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: api
+            build-args: ''
+          # NEXT_PUBLIC_API_URL is inlined at build time; this is the local example value.
+          - app: client
+            build-args: --build-arg NEXT_PUBLIC_API_URL=http://localhost:8080
+          - app: admin
+            build-args: --build-arg NEXT_PUBLIC_API_URL=http://localhost:8080
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build --file apps/${{ matrix.app }}/Dockerfile ${{ matrix.build-args }} --tag template-${{ matrix.app }}:ci .

@@ -9,5 +9,5 @@ export default defineConfig({
   clean: true,
   format: ['esm', 'cjs'],
   outDir: 'dist',
-  target: ['node22'],
+  target: ['node24'],
 });
