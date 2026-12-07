@@ -45,6 +45,9 @@
     },
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.28.2"
+    },
+    "tsconfck": {
+      "typescript": "^6.0.3"
     }
   }
 }
