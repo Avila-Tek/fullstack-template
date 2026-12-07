@@ -104,7 +104,52 @@ Cómo se comporta la sesión:
 Parte del código es una muestra de producto. Cada ejemplo indica qué archivos lo forman y los pasos para retirarlo:
 
 - **Google, verificación de email, código OTP y recuperación de contraseña.** La API no implementa esas operaciones, así que sus pantallas no están en la navegación: viven en [`apps/client/example/authFlows`](./apps/client/example/authFlows/README.md), fuera de la compilación.
+- **Producto de muestra de hábitos.** Lo que queda del producto con el que nació la plantilla. Cómo retirarlo está en [Retirar el ejemplo de hábitos](#retirar-el-ejemplo-de-hábitos).
 - **Panel de administración y regla de rol `ADMIN`.** `apps/admin` se conserva como base; el panel y la regla de rol son el ejemplo. Cómo abrirlo, qué rol exige y cómo borrarlo está en [`apps/admin/README.md`](./apps/admin/README.md).
+
+## Identidad del proyecto
+
+El nombre y la descripción del proyecto están en un solo archivo: [`packages/utils/src/projectIdentity.ts`](./packages/utils/src/projectIdentity.ts). `client` y `admin` los usan en:
+
+- el título de cada página, con la forma `<página> | <nombre>`, y la descripción por defecto;
+- el pie de las pantallas de acceso de `client` (y, en el ejemplo `authFlows`, el saludo tras verificar el correo o entrar con Google);
+- el título, la descripción y la barra lateral de la entrada de administración.
+
+Para renombrar el proyecto, cambia `name` y `description` en ese archivo y reconstruye:
+
+```bash
+npx turbo build
+```
+
+## Retirar el ejemplo de hábitos
+
+La plantilla nació de un producto de muestra para seguir hábitos. Lo que queda de él está separado del código activo y se puede borrar entero:
+
+| Qué | Dónde |
+| --- | --- |
+| Pantallas, componentes y servicios del producto de muestra | `apps/client/example/` y `apps/admin/example/`, salvo `apps/client/example/authFlows` y `apps/admin/example/adminPanel`, que son los otros dos ejemplos de la lista anterior. No se compilan, no se analizan con Biome y Jest no ejecuta sus pruebas. |
+| Contrato de búsqueda en Algolia con el índice `habits` | `packages/schemas/src/examples/habitsSearch.ts`. No está en la entrada pública de `@repo/schemas`: se importa desde `@repo/schemas/examples/habitsSearch`. |
+
+Para retirarlo:
+
+1. Borra las carpetas del ejemplo. Este comando también borra `authFlows` y `adminPanel`; si quieres conservarlos, borra el resto del contenido de las dos carpetas `example/` y deja esos dos:
+
+   ```bash
+   rm -rf apps/client/example apps/admin/example packages/schemas/src/examples
+   ```
+
+2. En `packages/schemas/tsup.config.ts`, quita la línea `'examples/habitsSearch': 'src/examples/habitsSearch.ts'` de `entry`.
+3. En `packages/schemas/package.json`, quita la entrada `"./examples/habitsSearch"` de `exports`.
+4. Reconstruye y comprueba:
+
+   ```bash
+   npx turbo build
+   npx turbo typecheck lint test
+   ```
+
+Las menciones a `example` en `tsconfig.json`, `biome.json`, `jest.config.ts` y `next.config.mjs` de cada app pueden quedarse: solo excluyen esa carpeta.
+
+El dashboard de `client` (`/dashboard`) y las páginas de `src/app/examples/` de cada app no son parte del producto de muestra: son demostraciones de la plantilla y se quedan.
 
 ## Proveedores opcionales
 

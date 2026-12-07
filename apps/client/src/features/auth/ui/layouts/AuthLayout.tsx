@@ -1,3 +1,4 @@
+import { projectIdentity } from '@repo/utils';
 import * as React from 'react';
 
 interface AuthLayoutProps {
@@ -22,10 +23,10 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         <div className="w-full max-w-100">{children}</div>
       </main>
 
-      {/* Footer */}
-      {/* TODO change to avila footer */}
       <footer className="relative z-10 py-6 text-center text-xs txt-quaternary-400">
-        <p>© {new Date().getFullYear()} HabitFlow</p>
+        <p>
+          © {new Date().getFullYear()} {projectIdentity.name}
+        </p>
       </footer>
     </div>
   );
