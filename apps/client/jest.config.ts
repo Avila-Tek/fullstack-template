@@ -16,7 +16,9 @@ const config: Config = {
   testEnvironment: 'jest-fixed-jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   testMatch: ['**/__tests__/**/*.(test|spec).[jt]s?(x)'],
-  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/', '<rootDir>/example/'],
+  // '/example/' is not anchored to <rootDir>: Jest fails to escape a rootDir that
+  // contains a dot folder on Windows (a git worktree, for instance) and would run example/.
+  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/', '/example/'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },

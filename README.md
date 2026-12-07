@@ -49,7 +49,7 @@ En `apps/api/.env`, sustituye `JWT_SECRET` por un valor propio de al menos 32 ca
 node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
 ```
 
-Las variables de PostHog y GrowthBook son opcionales: puedes borrarlas de `.env.local` si no las usas.
+Las variables de PostHog, Sentry y GrowthBook vienen vacías: esos proveedores están apagados hasta que los configures. Ver [Proveedores opcionales](#proveedores-opcionales).
 
 ### 4. Crear las tablas
 
@@ -81,6 +81,20 @@ Los paquetes compartidos se compilan una vez al arrancar. Si cambias uno, reinic
 3. Recarga la página: la sesión se mantiene.
 4. Pulsa "Cerrar sesión": vuelves a `/login`.
 5. Abre `/dashboard` sin sesión: te redirige a `/login` y, al iniciar sesión, te devuelve a `/dashboard`.
+
+## Proveedores opcionales
+
+`client` y `admin` arrancan sin telemetría. Cada proveedor se activa solo cuando sus variables de `.env.local` tienen un valor válido; con un valor vacío, un marcador antiguo (`toBeModified`, `insertYourDNS`) o mal formado, el SDK no se inicializa y no hace ninguna solicitud. Las variables `NEXT_PUBLIC_*` se fijan al compilar: reinicia o recompila tras cambiarlas.
+
+| Proveedor | Para qué | Variables (todas obligatorias para activarlo) | Estado |
+| --- | --- | --- | --- |
+| PostHog | Analítica y feature flags en el navegador | `NEXT_PUBLIC_POSTHOG_KEY` y `NEXT_PUBLIC_POSTHOG_HOST` (URL `http(s)` o ruta de proxy propia como `/ingest`) | Conectado en `client` y `admin` |
+| Sentry | Errores en navegador, servidor y Edge | `NEXT_PUBLIC_SENTRY_DSN` (DSN completo: `https://<clave>@<host>/<id numérico>`) | Conectado en `client` y `admin`, con recopilación mínima (`src/lib/sentry/dataCollection.ts`) |
+| GrowthBook | Alternativa a PostHog para feature flags | `NEXT_PUBLIC_API_HOST` (URL `http(s)`) y `NEXT_PUBLIC_CLIENT_KEY` | Incluido en `packages/feature-flags`, sin conectar en las apps |
+
+- Sin PostHog, `useFeatureFlagValue` devuelve `false` y `useFeatureFlagPayload` devuelve `undefined`.
+- `SENTRY_AUTH_TOKEN` solo sirve para subir source maps en el build de producción; no activa Sentry. Antes de usarlo, cambia `org` y `project` en `next.config.mjs`.
+- `/examples/sentry-example-page` y `/api/sentry-example-api` son demostraciones para probar Sentry, igual que la carpeta `example/` de cada app. Puedes borrarlas.
 
 ## Build de producción
 
