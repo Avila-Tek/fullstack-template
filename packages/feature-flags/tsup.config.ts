@@ -13,7 +13,7 @@ export default defineConfig([
     splitting: false,
     clean: true,
     sourcemap: true,
-    target: 'node22',
+    target: 'node24',
     shims: true,
     bundle: true,
     skipNodeModulesBundle: true,
