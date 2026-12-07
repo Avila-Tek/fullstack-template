@@ -4,17 +4,18 @@
   "description": "API Gateway for the backend app IN NEST!",
   "scripts": {
     "build": "nest build ./src",
-    "format": "npx @biomejs/biome format --write",
     "start": "nest start",
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node -r tsconfig-paths/register dist/main.js",
-    "lint": "npx @biomejs/biome lint --write",
+    "lint": "biome check .",
     "test": "vitest",
     "test:watch": "vitest --watch",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "vitest run test",
-    "db:migrate": "node scripts/migrate.mjs"
+    "db:migrate": "node scripts/migrate.mjs",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",

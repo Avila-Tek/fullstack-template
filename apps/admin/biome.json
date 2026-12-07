@@ -3,7 +3,7 @@
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "extends": "//",
   "files": {
-    "includes": ["**", "!example/**"]
+    "includes": ["**", "!example/**", "!agent_docs/**"]
   },
   "linter": {
     "domains": {
