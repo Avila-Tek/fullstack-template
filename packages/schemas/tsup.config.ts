@@ -1,7 +1,10 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/index.ts'],
+  entry: {
+    index: 'src/index.ts',
+    'examples/habitsSearch': 'src/examples/habitsSearch.ts',
+  },
   dts: { compilerOptions: { ignoreDeprecations: '6.0' } },
   sourcemap: true,
   minify: true,

@@ -49,7 +49,7 @@ En `apps/api/.env`, sustituye `JWT_SECRET` por un valor propio de al menos 32 ca
 node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
 ```
 
-Las variables de PostHog y GrowthBook son opcionales: puedes borrarlas de `.env.local` si no las usas.
+Las variables de PostHog, Sentry y GrowthBook vienen vacías: esos proveedores están apagados hasta que los configures. Ver [Proveedores opcionales](#proveedores-opcionales).
 
 ### 4. Crear las tablas
 
@@ -81,6 +81,89 @@ Los paquetes compartidos se compilan una vez al arrancar. Si cambias uno, reinic
 3. Recarga la página: la sesión se mantiene.
 4. Pulsa "Cerrar sesión": vuelves a `/login`.
 5. Abre `/dashboard` sin sesión: te redirige a `/login` y, al iniciar sesión, te devuelve a `/dashboard`.
+
+## Autenticación incluida
+
+La plantilla trae un único flujo completo, con contraseña. Cada control visible en `client` llama a una operación que existe en la API:
+
+| Control                           | Ruta de `client` | Operación de la API                                                        |
+| --------------------------------- | ---------------- | -------------------------------------------------------------------------- |
+| Formulario "Crea una cuenta"      | `/signup`        | `POST /api/v1/auth/sign-up` y, a continuación, `POST /api/v1/auth/sign-in` |
+| Formulario "Bienvenido de vuelta" | `/login`         | `POST /api/v1/auth/sign-in`                                                |
+| Carga de una página privada       | `/dashboard`     | `GET /api/v1/auth/current-user`                                            |
+| Botón "Cerrar sesión"             | `/dashboard`     | `POST /api/v1/auth/sign-out`                                               |
+
+Cómo se comporta la sesión:
+
+- **Caducidad.** El token de acceso es un JWT que dura `JWT_EXPIRES_IN_SECONDS` (3600 en `apps/api/env.example`). `client` lo guarda en `localStorage` y en una cookie `accessToken` que caduca a la vez que el token. Cuando caduca, las páginas privadas redirigen a `/login`.
+- **Cierre.** "Cerrar sesión" borra la cookie y el `localStorage` de ese navegador, aunque la llamada a la API falle. La API no revoca nada: un token ya emitido sigue siendo válido hasta que caduca.
+- **Renovación.** No existe. La API devuelve un `refreshToken`, pero no hay operación que lo acepte: al caducar el token hay que iniciar sesión de nuevo.
+
+## Ejemplos que puedes borrar
+
+Parte del código es una muestra de producto. Cada ejemplo indica qué archivos lo forman y los pasos para retirarlo:
+
+- **Google, verificación de email, código OTP y recuperación de contraseña.** La API no implementa esas operaciones, así que sus pantallas no están en la navegación: viven en [`apps/client/example/authFlows`](./apps/client/example/authFlows/README.md), fuera de la compilación.
+- **Producto de muestra de hábitos.** Lo que queda del producto con el que nació la plantilla. Cómo retirarlo está en [Retirar el ejemplo de hábitos](#retirar-el-ejemplo-de-hábitos).
+- **Panel de administración y regla de rol `ADMIN`.** `apps/admin` se conserva como base; el panel y la regla de rol son el ejemplo. Cómo abrirlo, qué rol exige y cómo borrarlo está en [`apps/admin/README.md`](./apps/admin/README.md).
+
+## Identidad del proyecto
+
+El nombre y la descripción del proyecto están en un solo archivo: [`packages/utils/src/projectIdentity.ts`](./packages/utils/src/projectIdentity.ts). `client` y `admin` los usan en:
+
+- el título de cada página, con la forma `<página> | <nombre>`, y la descripción por defecto;
+- el pie de las pantallas de acceso de `client` (y, en el ejemplo `authFlows`, el saludo tras verificar el correo o entrar con Google);
+- el título, la descripción y la barra lateral de la entrada de administración.
+
+Para renombrar el proyecto, cambia `name` y `description` en ese archivo y reconstruye:
+
+```bash
+npx turbo build
+```
+
+## Retirar el ejemplo de hábitos
+
+La plantilla nació de un producto de muestra para seguir hábitos. Lo que queda de él está separado del código activo y se puede borrar entero:
+
+| Qué                                                        | Dónde                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pantallas, componentes y servicios del producto de muestra | `apps/client/example/` y `apps/admin/example/`, salvo `apps/client/example/authFlows` y `apps/admin/example/adminPanel`, que son los otros dos ejemplos de la lista anterior. No se compilan, no se analizan con Biome y Jest no ejecuta sus pruebas. |
+| Contrato de búsqueda en Algolia con el índice `habits`     | `packages/schemas/src/examples/habitsSearch.ts`. No está en la entrada pública de `@repo/schemas`: se importa desde `@repo/schemas/examples/habitsSearch`.                                                                                            |
+
+Para retirarlo:
+
+1. Borra las carpetas del ejemplo. Este comando también borra `authFlows` y `adminPanel`; si quieres conservarlos, borra el resto del contenido de las dos carpetas `example/` y deja esos dos:
+
+   ```bash
+   rm -rf apps/client/example apps/admin/example packages/schemas/src/examples
+   ```
+
+2. En `packages/schemas/tsup.config.ts`, quita la línea `'examples/habitsSearch': 'src/examples/habitsSearch.ts'` de `entry`.
+3. En `packages/schemas/package.json`, quita la entrada `"./examples/habitsSearch"` de `exports`.
+4. Reconstruye y comprueba:
+
+   ```bash
+   npx turbo build
+   npx turbo typecheck lint test
+   ```
+
+Las menciones a `example` en `tsconfig.json`, `biome.json`, `jest.config.ts` y `next.config.mjs` de cada app pueden quedarse: solo excluyen esa carpeta.
+
+El dashboard de `client` (`/dashboard`) y las páginas de `src/app/examples/` de cada app no son parte del producto de muestra: son demostraciones de la plantilla y se quedan.
+
+## Proveedores opcionales
+
+`client` y `admin` arrancan sin telemetría. Cada proveedor se activa solo cuando sus variables de `.env.local` tienen un valor válido; con un valor vacío, un marcador antiguo (`toBeModified`, `insertYourDNS`) o mal formado, el SDK no se inicializa y no hace ninguna solicitud. Las variables `NEXT_PUBLIC_*` se fijan al compilar: reinicia o recompila tras cambiarlas.
+
+| Proveedor  | Para qué                                  | Variables (todas obligatorias para activarlo)                                                                | Estado                                                                                        |
+| ---------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| PostHog    | Analítica y feature flags en el navegador | `NEXT_PUBLIC_POSTHOG_KEY` y `NEXT_PUBLIC_POSTHOG_HOST` (URL `http(s)` o ruta de proxy propia como `/ingest`) | Conectado en `client` y `admin`                                                               |
+| Sentry     | Errores en navegador, servidor y Edge     | `NEXT_PUBLIC_SENTRY_DSN` (DSN completo: `https://<clave>@<host>/<id numérico>`)                              | Conectado en `client` y `admin`, con recopilación mínima (`src/lib/sentry/dataCollection.ts`) |
+| GrowthBook | Alternativa a PostHog para feature flags  | `NEXT_PUBLIC_API_HOST` (URL `http(s)`) y `NEXT_PUBLIC_CLIENT_KEY`                                            | Incluido en `packages/feature-flags`, sin conectar en las apps                                |
+
+- Sin PostHog, `useFeatureFlagValue` devuelve `false` y `useFeatureFlagPayload` devuelve `undefined`.
+- `SENTRY_AUTH_TOKEN` solo sirve para subir source maps en el build de producción; no activa Sentry. Antes de usarlo, cambia `org` y `project` en `next.config.mjs`.
+- `/examples/sentry-example-page` y `/api/sentry-example-api` son demostraciones para probar Sentry, igual que la carpeta `example/` de cada app. Puedes borrarlas.
 
 ## Build de producción
 
@@ -116,9 +199,9 @@ docker compose up -d
 
 ## Límites conocidos
 
-- **La API admite un solo origen en `CORS`.** Con el valor de ejemplo funciona `client`. Para usar `admin` contra la API hay que cambiar `CORS` a `http://localhost:3001`; las dos apps no pueden llamarla a la vez.
-- **Continuar con Google, verificación de email, código OTP y recuperación de contraseña no están implementados en la API.** Las pantallas existen en `client`, pero fallan al usarse.
-- **Cerrar sesión no invalida el token.** Sigue siendo válido hasta que caduca (`JWT_EXPIRES_IN_SECONDS`). La renovación del token tampoco está implementada.
+- **La API admite un solo origen en `CORS`.** Con el valor de ejemplo (`http://localhost:3002`) funciona `client`. Para usar `admin` contra la API hay que cambiar `CORS` a `http://localhost:3001`; las dos apps no pueden llamarla a la vez.
+- **Ninguna cuenta puede entrar al panel de administración.** El panel exige el rol `ADMIN` y la API devuelve los usuarios sin rol. Ver [`apps/admin/README.md`](./apps/admin/README.md#requisito-de-rol).
+- **Cerrar sesión no invalida el token y no hay renovación.** Ver [Autenticación incluida](#autenticación-incluida).
 - **`drizzle-kit` no funciona desde `apps/api`.** No encuentra `drizzle-orm` por cómo npm instala ambos paquetes en el monorepo. Por eso las migraciones se aplican con `apps/api/scripts/migrate.mjs`.
 
 ## Comprobaciones

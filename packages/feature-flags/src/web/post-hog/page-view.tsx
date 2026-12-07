@@ -9,8 +9,8 @@ export function PostHogPageView(): null {
   const searchParams = useSearchParams();
   const postHog = usePostHog();
   React.useEffect(() => {
-    // Track pageviews
-    if (pathname && postHog) {
+    // __loaded is false until posthog.init runs, i.e. while PostHog is not configured.
+    if (pathname && postHog?.__loaded) {
       let url = window.origin + pathname;
       if (searchParams.toString()) {
         url = url + `?${searchParams.toString()}`;
