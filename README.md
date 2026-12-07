@@ -92,7 +92,7 @@ npm run start:prod --workspace @repo/api
 
 ## Docker
 
-Cada app tiene su `Dockerfile` sobre `node:24.23.0-alpine3.24`. `docker-compose.yml` levanta las tres junto con el PostgreSQL de `docker-compose.dev.yml`. Necesita los archivos de variables del paso 3.
+Cada app tiene su `Dockerfile` sobre `node:24.23.0-alpine3.24`. `docker-compose.yml` levanta las tres junto con un PostgreSQL propio. Necesita los tres archivos de variables del paso 3 (`apps/api/.env`, `apps/client/.env.local` y `apps/admin/.env.local`): si falta alguno, `docker compose up` falla.
 
 ```bash
 docker compose build --no-cache
@@ -105,9 +105,11 @@ docker compose up -d
 | `api` | http://localhost:8080/api/docs |
 | `client` | http://localhost:3002 |
 | `admin` | http://localhost:3001 |
-| `db` | `localhost:5432` (o `POSTGRES_PORT`) |
+| `db` | no se publica; solo es accesible desde la red de Compose |
 
 - Dentro de Compose la API usa `DATABASE=postgresql://postgres:postgres@db:5432/poc`, definido en `docker-compose.yml`. Ese valor sustituye al de `apps/api/.env`, que apunta a `localhost`.
+- La API corre con `NODE_ENV=production`, también definido en `docker-compose.yml`, aunque `apps/api/.env` diga `development`.
+- El servicio `db` usa el mismo volumen (`template-db`) que `docker-compose.dev.yml`, así que comparten datos. No levantes los dos a la vez.
 - `NEXT_PUBLIC_API_URL` se fija al construir las imágenes de los frontends (`build.args` en `docker-compose.yml`), porque Next la incrusta en el código del navegador. Cambiarla en `.env.local` no afecta a una imagen ya construida.
 - El resto de variables `NEXT_PUBLIC_*` no se pasan al build de las imágenes.
 

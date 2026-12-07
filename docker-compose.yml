@@ -3,10 +3,22 @@
 #   docker compose run --rm api node scripts/migrate.mjs
 #   docker compose up -d
 services:
+  # Igual que el de docker-compose.dev.yml, pero sin publicar el puerto: la API llega
+  # por la red de Compose y así no choca con un PostgreSQL local en el 5432.
   db:
-    extends:
-      file: docker-compose.dev.yml
-      service: db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: poc
+    volumes:
+      - template-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d poc']
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   api:
     build:
@@ -14,6 +26,8 @@ services:
       dockerfile: ./apps/api/Dockerfile
     env_file: ./apps/api/.env
     environment:
+      # apps/api/.env trae NODE_ENV=development y pisaría el de la imagen.
+      NODE_ENV: production
       PORT: 8080
       # Dentro de la red de Compose la base se llama db, no localhost.
       DATABASE: postgresql://postgres:postgres@db:5432/poc
