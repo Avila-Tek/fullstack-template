@@ -1,35 +1,39 @@
 ### Base Image
-FROM node:22-alpine AS base
-# Updates and dependencies
-RUN apk add --no-cache git libc6-compat tzdata g++ make py3-pip
-RUN apk update
+FROM node:24.23.0-alpine3.24 AS base
+RUN apk add --no-cache libc6-compat tzdata
 ENV TZ=America/Caracas
 
 ENV SCOPE=@repo/client
 ENV APP_PATH=apps/client
-ENV TURBO_TEAM=$TURBO_TEAM
-ENV TURBO_TOKEN=$TURBO_TOKEN
 
 ### Builder
 FROM base AS builder
-# Install and generate partial monorepo to have only the necessary to build ${SCOPE} app
+# Generate a partial monorepo with only what ${SCOPE} needs
 WORKDIR /app
 COPY . .
-RUN npx turbo prune --scope=${SCOPE} --docker
+RUN npx --yes turbo@2.11.13 prune ${SCOPE} --docker
 
 
-### Intaller
+### Installer
 FROM base AS installer
+RUN apk add --no-cache git g++ make py3-pip
 WORKDIR /app
 
 # Install deps
 COPY --from=builder /app/out/json/ .
-COPY --from=builder /app/out/package-lock.json ./package-lock.json
 RUN npm ci --no-audit
+
+# Build args stay in this stage so they do not reach the final image
+ARG TURBO_TEAM
+ARG TURBO_TOKEN
+ENV TURBO_TEAM=$TURBO_TEAM
+ENV TURBO_TOKEN=$TURBO_TOKEN
+# NEXT_PUBLIC_* values are inlined at build time; .env.local is not in the build context
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
 # Build project
 COPY --from=builder /app/out/full/ .
-COPY --from=builder /app/out/full/turbo.json turbo.json
 RUN npx turbo build --filter=${SCOPE}
 
 ### Runner
@@ -40,13 +44,14 @@ WORKDIR /app
 
 # User
 RUN addgroup --system --gid 1001 avilatek
-RUN adduser --system --uid 1001 nextjs
+RUN adduser --system --uid 1001 --ingroup avilatek nextjs
 USER nextjs
 # Copy dist
-COPY --from=installer --chown=nextjs:nodejs /app/${APP_PATH}/.next/standalone ./
-COPY --from=installer --chown=nextjs:nodejs /app/${APP_PATH}/.next/static ./${APP_PATH}/.next/static
-COPY --from=installer --chown=nextjs:nodejs /app/${APP_PATH}/public ./${APP_PATH}/public
+COPY --from=installer --chown=nextjs:avilatek /app/${APP_PATH}/.next/standalone ./
+COPY --from=installer --chown=nextjs:avilatek /app/${APP_PATH}/.next/static ./${APP_PATH}/.next/static
+COPY --from=installer --chown=nextjs:avilatek /app/${APP_PATH}/public ./${APP_PATH}/public
 
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
-CMD node ${APP_PATH}/server.js
+EXPOSE 3000
+CMD ["node", "apps/client/server.js"]

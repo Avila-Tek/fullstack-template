@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@repo/typescript-config": "*",
-    "@types/node": "22.20.7",
+    "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "typescript": "6.0.3"
   },

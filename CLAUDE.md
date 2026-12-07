@@ -51,7 +51,7 @@ It applies repo-wide to `apps/*` and `packages/*`.
 
 ### Backend
 
-- **TypeScript, Node >=22.22.3**
+- **TypeScript, Node 24.23.0 (`engines`: `^24.23.0`)**
 - **NestJS** on Express (`@nestjs/platform-express`)
 - **Drizzle ORM + PostgreSQL**
 - **Vitest**

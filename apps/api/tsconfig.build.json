@@ -1,4 +1,17 @@
 {
 	"extends": "./tsconfig.json",
-	"exclude": ["node_modules", "test", "dist", "**/*spec.ts", "example"]
+	"compilerOptions": {
+		"rootDir": "./src",
+		// Dentro de dist: deleteOutDir lo borra junto con la salida y el build incremental no queda desfasado.
+		"tsBuildInfoFile": "./dist/tsconfig.build.tsbuildinfo"
+	},
+	"include": ["src/**/*"],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"example",
+		"src/test",
+		"**/*.spec.ts",
+		"**/*.test.ts"
+	]
 }
