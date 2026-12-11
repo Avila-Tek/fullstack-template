@@ -19,9 +19,9 @@ A **Next.js 16 (App Router)** frontend inside a Turborepo monorepo. Optimize for
 - **react-hook-form + zod** (forms + validation)
 - **Auth:** JWT issued by the NestJS API (`apps/api`), not better-auth. It is stored in an HttpOnly cookie (`src/lib/cookies.ts`) that `src/proxy.ts` checks to protect private routes.
 
-Repo tooling (already configured): **Turborepo**, **npm workspaces**, **Biome**, **Renovate**.
+Repo tooling (already configured): **Turborepo**, **npm workspaces**, **Biome**.
 
-Local URL: http://localhost:3002 (`npm run dev --workspace @repo/client`). The API runs on http://localhost:8080.
+Local URL: http://localhost:3002 (`npm run dev -- --filter=@repo/client` from the repo root). The API runs on http://localhost:8080.
 
 ---
 

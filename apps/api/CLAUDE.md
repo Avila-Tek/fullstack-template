@@ -13,10 +13,10 @@ You are a pragmatic senior engineer. Prefer small, verifiable changes. Avoid ove
 - Default output: short. No essays unless asked.
 
 ## Where rules live (read only when needed)
-- Architecture & boundaries: `docs/agent/ARCHITECTURE.md`
-- Testing by layer: `docs/agent/TESTING.md`
-- Workflow & git conventions: `docs/agent/WORKFLOW.md`
-- Code Style: `docs/agent/CODE_STYLE.md`
+- Architecture: hexagonal modules in `src/modules/<module>/{domain,application,infrastructure}` (see `src/modules/user` as the reference).
+- Tests: Vitest only runs `src/test/**/*.test.ts` (`vitest.config.ts`); files elsewhere are ignored.
+- Workflow & git conventions: `docs/agents/flujo.md`
+- Lint/format rules and what Biome skips: root `README.md`, section "Comprobaciones".
 
 ## Stack
 - NestJS on Express, Drizzle ORM + PostgreSQL, Vitest.
@@ -27,10 +27,9 @@ You are a pragmatic senior engineer. Prefer small, verifiable changes. Avoid ove
 Run from repo root unless noted. All checks are read-only.
 
 - All workspaces (typecheck + lint + tests): `npm run check`
-- API only:
-  - Typecheck: `npm -C apps/api run typecheck` (tsc --noEmit)
-  - Lint: `npm -C apps/api run lint` (biome check)
-  - Tests: `npm -C apps/api test` (vitest)
+- API only: `npx turbo run typecheck lint test --filter @repo/api`
+  (Turbo builds `@repo/schemas` and `@repo/utils` first; `npm -C apps/api ...` skips that and fails on a clean clone.)
+- After changing a shared package, include its consumers: `npx turbo run typecheck lint test --filter ...@repo/schemas`
 - Auto-fix (writes files): `npm run check:fix`
 
 Formatting and import order are not enforced in `apps/api` yet

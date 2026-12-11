@@ -16,7 +16,7 @@
       "outputs": ["dist/**"]
     },
     "build#@repo/schemas": {
-      "dependsOn": [],
+      "dependsOn": ["@repo/utils#build"],
       "outputs": ["dist/**"]
     },
     "build#@repo/services": {
