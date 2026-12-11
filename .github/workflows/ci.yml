@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Build, typecheck, lint, test and audit
+    name: Build, typecheck, lint and test
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -43,12 +43,31 @@ jobs:
       - name: Print Turbo version
         run: npx --offline turbo --version
 
-      - name: Build
-        run: npm run build -- --force
+      # One invocation with --continue: every failing workspace is reported, not only the first.
+      - name: Build, typecheck, lint and test
+        run: npx --offline turbo run build typecheck lint test --force --continue --summarize
 
-      - name: Typecheck, lint and test
-        run: npx --offline turbo typecheck lint test --force
+      - name: Summarize Turbo tasks
+        if: always()
+        run: node .github/scripts/turboSummary.mjs >> "$GITHUB_STEP_SUMMARY"
 
+  # Own job, so a dependency advisory and a code failure show up as separate checks.
+  audit:
+    name: Audit dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Same npm as the packageManager field of the root manifest.
+      - name: Install npm 11.5.2
+        run: npm install --global npm@11.5.2
+
+      # npm audit reads package-lock.json; it needs no install.
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 

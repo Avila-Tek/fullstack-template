@@ -1,6 +1,8 @@
 ### Base Image
 FROM node:24.23.0-alpine3.24 AS base
 RUN apk add --no-cache libc6-compat tzdata
+# Same npm as the packageManager field of the root manifest
+RUN npm install --global npm@11.5.2
 ENV TZ=America/Caracas
 
 ENV SCOPE=@repo/client
@@ -11,6 +13,8 @@ FROM base AS builder
 # Generate a partial monorepo with only what ${SCOPE} needs
 WORKDIR /app
 COPY . .
+# Runs before any install, so it cannot come from the lockfile: keep it equal to
+# the turbo version in the root package.json
 RUN npx --yes turbo@2.11.13 prune ${SCOPE} --docker
 
 
