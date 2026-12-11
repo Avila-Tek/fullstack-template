@@ -66,30 +66,26 @@ When working on a task, open the most relevant nested guide(s) below before codi
 Data Fetching
 
 - Use TanStack React Query to handle global state and data fetching.
-- Prefetch query using RSC and then dehydrate like this
+- Prefetch the query in a Server Component, as the users example does:
 
   ```tsx
-  import React from 'react';
-  import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
-  import { pokemonOptions } from '@/app/pokemon';
-  import { getQueryClient } from '@/app/get-query-client';
-  import { PokemonInfo } from './pokemon-info';
+  // src/app/examples/users/page.tsx (resumido)
+  import { usersPaginationQueryOptions } from '@/src/features/userManagement/application/queries/useUsers.query';
+  import { getQueryClient } from '@/src/lib/get-query-client';
+  import { UsersQuery } from './users-query';
 
-  export default function Home() {
+  export default async function Page() {
     const queryClient = getQueryClient();
 
-    void queryClient.prefetchQuery(pokemonOptions);
-
-    return (
-      <main>
-        <h1>Pokemon Info</h1>
-        <HydrationBoundary state={dehydrate(queryClient)}>
-          <PokemonInfo />
-        </HydrationBoundary>
-      </main>
+    void queryClient.prefetchQuery(
+      usersPaginationQueryOptions({ page: 1, perPage: 10 })
     );
+
+    return <UsersQuery page={1} perPage={10} />;
   }
   ```
+
+  The full example, with search params validated by Zod, is `src/app/examples/users/page.tsx`; its query options live in `src/features/userManagement/application/queries/useUsers.query.ts`.
 
 - Implement validation using Zod for schema validation.
 

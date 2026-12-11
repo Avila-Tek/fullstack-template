@@ -247,6 +247,10 @@ La CI (`.github/workflows/ci.yml`) repite estas comprobaciones sin caché en cad
 | Archivos `.js`, `dist/`, `.next/` y `node_modules/`                        | Salida de compilación y dependencias.                                                                                                                                                              |
 | Formato y orden de imports en `apps/api`                                   | Temporal. Las reglas de lint sí se aplican. Para activarlo, pon `"enabled": true` en `formatter` y en `assist` de `apps/api/biome.json`, ejecuta `npm run check:fix` y súbelo en un commit aparte. |
 
+## Overrides de dependencias
+
+El `package.json` raíz fuerza la versión de algunas dependencias transitivas. El motivo de cada override, el rango que sustituye y cuándo retirarlo están en [`docs/overrides.md`](./docs/overrides.md).
+
 ## Iniciar un proyecto desde la plantilla
 
 Las guías de agentes apuntan al repositorio de la plantilla, `Avila-Tek/fullstack-template`. Antes de crear, clasificar o delegar issues en el proyecto nuevo, a personas o a agentes, configura su propio tracker. Si no, los issues acaban en el repositorio de la plantilla.

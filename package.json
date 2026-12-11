@@ -21,6 +21,9 @@
     "node": "^24.23.0"
   },
   "packageManager": "npm@11.5.2",
+  "scarfSettings": {
+    "enabled": false
+  },
   "workspaces": [
     "apps/*",
     "packages/*"
