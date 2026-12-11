@@ -62,7 +62,6 @@ It applies repo-wide to `apps/*` and `packages/*`.
 - **Turborepo**
 - **npm workspaces**
 - **Biome** (lint/format)
-- **Renovate** (dependency updates)
 
 ---
 
@@ -84,6 +83,7 @@ It applies repo-wide to `apps/*` and `packages/*`.
    command that writes), then `npm run check` again.
 4. For a single workspace:
    - `npx turbo run typecheck lint test --filter @repo/<api|client|admin|auth|feature-flags|schemas|services|ui|utils>`
+   - After changing a shared package, prefix `...` to include everything that depends on it: `--filter ...@repo/schemas`
 5. **Never** start a dev server or `curl` local endpoints.
 
 Lint is Biome (`biome check`: rules, formatting and import order). What it

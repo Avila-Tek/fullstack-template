@@ -1,4 +1,4 @@
-# CLAUDE.md — apps/client (Frontend)
+# CLAUDE.md — apps/admin (Frontend)
 
 ## What we’re building
 
@@ -19,9 +19,9 @@ A **Next.js 16 (App Router)** frontend inside a Turborepo monorepo. Optimize for
 - **react-hook-form + zod** (forms + validation)
 - **Auth:** JWT issued by the NestJS API (`apps/api`), not better-auth.
 
-Repo tooling (already configured): **Turborepo**, **npm workspaces**, **Biome**, **Renovate**.
+Repo tooling (already configured): **Turborepo**, **npm workspaces**, **Biome**.
 
-Local URL: http://localhost:3001 (`npm run dev --workspace @repo/admin`). The API runs on http://localhost:8080.
+Local URL: http://localhost:3001 (`npm run dev -- --filter=@repo/admin` from the repo root). The API runs on http://localhost:8080.
 
 ---
 
@@ -56,10 +56,10 @@ Follow **Research → Plan → Implement → Validate**.
 When working on a task, open the most relevant nested guide(s) below before coding:
 
 - **Architecture & boundaries**: `agent_docs/architecture.md`
-- **Data fetching (React Query, hydration, caching)**: `apps/client/src/lib/data/CLAUDE.md`
-- **UI/styling (shadcn, Tailwind, accessibility)**: `apps/client/src/shared/ui/CLAUDE.md`
-- **Code standards (short + strict)**: `apps/client/src/shared/code/CLAUDE.md`
-- **Performance & Web Vitals**: `apps/client/src/shared/performance/CLAUDE.md`
+- **UI/styling (shadcn, Tailwind, accessibility)**: `agent_docs/shadcn.md`
+- **Code standards (short + strict)**: `agent_docs/codeStandard.md`
+- **Performance & Web Vitals**: `agent_docs/perfomance.md`
+- **Testing**: `agent_docs/test.md`
 
 ---
 
